@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadithi Hub — Digital Storytelling & Media Production Course</title>
+<style>
+:root {
+  --bg: #f8f6f3;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --accent: #0d7377;
+  --accent-light: #14a085;
+  --accent-dark: #095c5f;
+  --border: #e0ddd8;
+  --success: #2d8a4e;
+  --warning: #c9a227;
+  --danger: #b83232;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f1419;
+  --card: #1a2028;
+  --text: #e8e6e3;
+  --text-secondary: #9aa0a6;
+  --accent: #14a085;
+  --accent-light: #2dd4bf;
+  --accent-dark: #0d9488;
+  --border: #2d3748;
+  --shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 36px; height: 36px; background: var(--accent);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 18px;
+}
+.header-title { font-size: 16px; font-weight: 700; }
+.header-sub { font-size: 11px; color: var(--text-secondary); }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.btn-icon {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; transition: all 0.2s;
+}
+.btn-icon:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* Progress Bar */
+.progress-wrap {
+  position: sticky; top: 61px; z-index: 99;
+  background: var(--card); padding: 8px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.progress-bar {
+  height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--accent); width: 0%;
+  transition: width 0.4s ease;
+}
+.progress-text {
+  font-size: 11px; color: var(--text-secondary); margin-top: 4px;
+  display: flex; justify-content: space-between;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed; top: 0; left: -280px; width: 280px; height: 100vh;
+  background: var(--card); z-index: 200; border-right: 1px solid var(--border);
+  transition: left 0.3s ease; overflow-y: auto; padding: 20px;
+}
+.sidebar.open { left: 0; }
+.sidebar-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 199;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.sidebar-title { font-size: 14px; font-weight: 700; }
+.nav-item {
+  padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  font-size: 13px; display: flex; align-items: center; gap: 10px;
+  margin-bottom: 4px; transition: background 0.2s; color: var(--text);
+}
+.nav-item:hover { background: rgba(13,115,119,0.08); }
+.nav-item.active { background: var(--accent); color: white; }
+.nav-item .nav-num {
+  width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.1);
+  display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+}
+.nav-item.active .nav-num { background: rgba(255,255,255,0.2); }
+.nav-item.completed .nav-num { background: var(--success); color: white; }
+.nav-item.locked { opacity: 0.4; pointer-events: none; }
+
+/* Sections */
+.section { display: none; animation: fadeIn 0.3s; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hero */
+.hero {
+  background: var(--card); border-radius: var(--radius); padding: 32px;
+  margin-bottom: 24px; box-shadow: var(--shadow); text-align: center;
+}
+.hero h1 { font-size: 28px; margin-bottom: 12px; line-height: 1.2; }
+.hero p { color: var(--text-secondary); font-size: 15px; max-width: 600px; margin: 0 auto 20px; }
+.hero-meta {
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  font-size: 13px; color: var(--text-secondary);
+}
+.hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+/* Cards */
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.card h2 { font-size: 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.card h3 { font-size: 16px; margin: 20px 0 10px; color: var(--accent); }
+.card p, .card li { font-size: 14px; color: var(--text-secondary); margin-bottom: 10px; }
+.card ul { margin-left: 20px; margin-bottom: 16px; }
+.card strong { color: var(--text); }
+
+/* Module Header */
+.module-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+  padding-bottom: 16px; border-bottom: 2px solid var(--accent);
+}
+.module-badge {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--accent);
+  color: white; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700; flex-shrink: 0;
+}
+.module-title-wrap { flex: 1; }
+.module-title-wrap h2 { font-size: 22px; margin-bottom: 4px; }
+.module-title-wrap .meta { font-size: 12px; color: var(--text-secondary); }
+
+/* Video Placeholder */
+.video-box {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  border-radius: var(--radius); padding: 40px 20px; text-align: center;
+  color: white; margin-bottom: 20px; position: relative; overflow: hidden;
+}
+.video-box::before {
+  content: "▶"; font-size: 48px; opacity: 0.3; position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.video-box h4 { font-size: 16px; position: relative; z-index: 1; }
+.video-box p { font-size: 13px; opacity: 0.9; position: relative; z-index: 1; }
+
+/* Checklist */
+.checklist { margin: 16px 0; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 4px;
+  flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-size: 12px; color: white;
+}
+.check-box.checked { background: var(--accent); }
+.check-text { font-size: 14px; color: var(--text-secondary); }
+.check-text.checked { text-decoration: line-through; opacity: 0.5; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+  border-radius: 8px; border: none; font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.btn-outline:hover { background: var(--accent); color: white; }
+.btn-success { background: var(--success); color: white; }
+.btn-block { display: flex; justify-content: center; width: 100%; }
+
+/* Quiz */
+.quiz-option {
+  padding: 12px 16px; border: 2px solid var(--border); border-radius: 8px;
+  margin-bottom: 10px; cursor: pointer; transition: all 0.2s; font-size: 14px;
+}
+.quiz-option:hover { border-color: var(--accent); }
+.quiz-option.selected { border-color: var(--accent); background: rgba(13,115,119,0.05); }
+.quiz-option.correct { border-color: var(--success); background: rgba(45,138,78,0.08); }
+.quiz-option.wrong { border-color: var(--danger); background: rgba(184,50,50,0.08); }
+.quiz-feedback { padding: 12px; border-radius: 8px; margin-top: 12px; font-size: 14px; display: none; }
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: rgba(45,138,78,0.1); color: var(--success); }
+.quiz-feedback.wrong { background: rgba(184,50,50,0.1); color: var(--danger); }
+
+/* Certificate */
+.cert-frame {
+  border: 3px solid var(--accent); border-radius: var(--radius); padding: 40px;
+  text-align: center; background: var(--card); position: relative;
+}
+.cert-frame::before, .cert-frame::after {
+  content: "✦"; position: absolute; color: var(--accent); font-size: 24px;
+}
+.cert-frame::before { top: 16px; left: 16px; }
+.cert-frame::after { bottom: 16px; right: 16px; }
+.cert-title { font-size: 24px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+.cert-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+.cert-name { font-size: 28px; font-family: Georgia, serif; color: var(--accent); margin: 20px 0; }
+.cert-body { font-size: 14px; color: var(--text-secondary); max-width: 500px; margin: 0 auto 24px; }
+.cert-sigs {
+  display: flex; justify-content: center; gap: 40px; margin-top: 32px;
+}
+.sig-line {
+  width: 160px; border-top: 1px solid var(--text); padding-top: 8px;
+  font-size: 12px; color: var(--text-secondary);
+}
+.cert-locked {
+  filter: blur(4px); opacity: 0.5; pointer-events: none;
+}
+
+/* Worksheet */
+.worksheet { background: #fff; color: #000; padding: 24px; border-radius: var(--radius); }
+[data-theme="dark"] .worksheet { background: #fff; color: #000; }
+.worksheet h3 { color: #000; }
+.worksheet textarea {
+  width: 100%; min-height: 80px; border: 1px solid #ccc; border-radius: 4px;
+  padding: 8px; font-family: monospace; font-size: 13px; margin-bottom: 12px;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: rgba(13,115,119,0.06); font-weight: 600; color: var(--accent); }
+
+/* Tags */
+.tag {
+  display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px;
+  font-weight: 600; margin-right: 6px; margin-bottom: 6px;
+}
+.tag-green { background: rgba(45,138,78,0.1); color: var(--success); }
+.tag-yellow { background: rgba(201,162,39,0.1); color: var(--warning); }
+.tag-red { background: rgba(184,50,50,0.1); color: var(--danger); }
+.tag-blue { background: rgba(13,115,119,0.1); color: var(--accent); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 22px; }
+  .card { padding: 16px; }
+  .module-header { flex-direction: column; text-align: center; }
+  .cert-sigs { flex-direction: column; align-items: center; gap: 20px; }
+}
+
+/* Print */
+@media print {
+  .header, .sidebar, .progress-wrap, .btn, .nav-item, .btn-icon { display: none !important; }
+  .section { display: block !important; }
+  body { background: white; }
+  .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <button class="btn-icon" onclick="toggleSidebar()" id="menuBtn">☰</button>
+    <div>
+      <div class="header-title">Hadithi Hub</div>
+      <div class="header-sub">Digital Storytelling & Media Production</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" onclick="toggleTheme()" title="Toggle Dark Mode">◐</button>
+    <button class="btn-icon" onclick="printPage()" title="Print">🖨</button>
+  </div>
+</div>
+
+<!-- Progress -->
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-text">
+    <span id="progressLabel">0% Complete</span>
+    <span id="progressModules">0 / 10 Modules</span>
+  </div>
+</div>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">Course Navigation</span>
+    <button class="btn-icon" onclick="toggleSidebar()">✕</button>
+  </div>
+  <div class="nav-item active" onclick="showSection('start')" data-target="start">
+    <span class="nav-num">★</span> Start Here
+  </div>
+  <div class="nav-item" onclick="showSection('m1')" data-target="m1">
+    <span class="nav-num">1</span> Digital Storytelling & Cultural Identity
+  </div>
+  <div class="nav-item" onclick="showSection('m2')" data-target="m2">
+    <span class="nav-num">2</span> Mobile Journalism & Field Reporting
+  </div>
+  <div class="nav-item" onclick="showSection('m3')" data-target="m3">
+    <span class="nav-num">3</span> Audio-Visual Language & Composition
+  </div>
+  <div class="nav-item" onclick="showSection('m4')" data-target="m4">
+    <span class="nav-num">4</span> Short-Form Film Production
+  </div>
+  <div class="nav-item" onclick="showSection('m5')" data-target="m5">
+    <span class="nav-num">5</span> Social Media & Platform Strategy
+  </div>
+  <div class="nav-item" onclick="showSection('m6')" data-target="m6">
+    <span class="nav-num">6</span> Integrated Content Strategy
+  </div>
+  <div class="nav-item" onclick="showSection('m7')" data-target="m7">
+    <span class="nav-num">7</span> Digital Safety & Professional Ethics
+  </div>
+  <div class="nav-item" onclick="showSection('m8')" data-target="m8">
+    <span class="nav-num">8</span> Media Literacy & Fact-Based Communication
+  </div>
+  <div class="nav-item" onclick="showSection('m9')" data-target="m9">
+    <span class="nav-num">9</span> Professional Development & Entrepreneurship
+  </div>
+  <div class="nav-item" onclick="showSection('m10')" data-target="m10">
+    <span class="nav-num">10</span> Capstone: The Integrated Media Project
+  </div>
+  <div class="nav-item" onclick="showSection('assessment')" data-target="assessment">
+    <span class="nav-num">Q</span> Final Assessment
+  </div>
+  <div class="nav-item" onclick="showSection('certificate')" data-target="certificate">
+    <span class="nav-num">🏆</span> Certificate
+  </div>
+</div>
+
+<div class="container">
+
+<!-- START HERE -->
+<div class="section active" id="start">
+  <div class="hero">
+    <div class="logo" style="margin:0 auto 16px;width:64px;height:64px;font-size:32px;">H</div>
+    <h1>Hadithi Hub — Digital Storytelling & Media Production</h1>
+    <p>A complete, offline-ready course built for East African creators, government communicators, and media students. Master the tools and ethics of modern storytelling while staying rooted in your cultural identity.</p>
+    <div class="hero-meta">
+      <span>📚 10 Modules</span>
+      <span>⏱ 60+ Hours</span>
+      <span>🎯 10 Deliverables</span>
+      <span>🌍 Tanzania / East Africa Focus</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Who This Course Is For</h2>
+    <table>
+      <tr><th>Audience</th><th>Why This Matters</th><th>Your Outcome</th></tr>
+      <tr><td><strong>Government PR Officers</strong></td><td>You publish press releases nobody reads. You need formats citizens actually consume.</td><td>A content playbook with 6 reusable templates for ministry campaigns</td></tr>
+      <tr><td><strong>Content Creators</strong></td><td>You have followers but no revenue model. Your content is random, not strategic.</td><td>A monetizable content system with brand kit and media rate card</td></tr>
+      <tr><td><strong>Media Students</strong></td><td>Your degree teaches theory. The job market demands proof of work.</td><td>A portfolio with 5 published pieces and a professional showreel</td></tr>
+      <tr><td><strong>NGO Communicators</strong></td><td>Your impact reports are PDFs. Donors and communities need visual proof.</td><td>A documentary-style impact story with data visualization</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>📋 How to Use This Course</h2>
+    <ol style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+      <li><strong>Work offline.</strong> This file contains everything. No WiFi needed. Save it to your phone or laptop.</li>
+      <li><strong>Check boxes as you complete tasks.</strong> Your progress saves automatically. Close the file, reopen it later — you continue where you stopped.</li>
+      <li><strong>Download worksheets.</strong> Every module has a worksheet button. Print it, fill it by hand, or type and submit to your facilitator.</li>
+      <li><strong>Build the deliverables.</strong> You cannot complete this course by reading. Each module ends with a real product you must create.</li>
+      <li><strong>Pass the assessment.</strong> 10 questions, 80% pass mark. The certificate unlocks only after completion + pass.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>🛠 What You Need</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+      <span class="tag tag-blue">Smartphone (Android 8+ / iOS 13+)</span>
+      <span class="tag tag-blue">CapCut or InShot (free)</span>
+      <span class="tag tag-blue">Canva (free tier)</span>
+      <span class="tag tag-blue">Notebook & Pen</span>
+      <span class="tag tag-green">Optional: DSLR / Mirrorless camera</span>
+      <span class="tag tag-green">Optional: Laptop for CapCut PC</span>
+    </div>
+    <p style="margin-top:12px;"><strong>Important:</strong> All required tools are free. Do not pay for software to complete this course.</p>
+  </div>
+
+  <div class="card">
+    <h2>🗺 Course Map</h2>
+    <table>
+      <tr><th>Module</th><th>Deliverable</th><th>Time</th></tr>
+      <tr><td>1. Digital Storytelling & Cultural Identity</td><td>Personal Story Arc + Cultural Asset Map</td><td>6 hrs</td></tr>
+      <tr><td>2. Mobile Journalism & Field Reporting</td><td>3-piece mobile news package (video, photo, text)</td><td>8 hrs</td></tr>
+      <tr><td>3. Audio-Visual Language & Composition</td><td>Shot list + 20-image visual essay</td><td>6 hrs</td></tr>
+      <tr><td>4. Short-Form Film Production</td><td>90-second documentary short</td><td>10 hrs</td></tr>
+      <tr><td>5. Social Media & Platform Strategy</td><td>30-day content calendar + 3 platform profiles</td><td>6 hrs</td></tr>
+      <tr><td>6. Integrated Content Strategy</td><td>Cross-platform campaign plan for real client</td><td>8 hrs</td></tr>
+      <tr><td>7. Digital Safety & Professional Ethics</td><td>Personal security audit + ethics policy</td><td>4 hrs</td></tr>
+      <tr><td>8. Media Literacy & Fact-Based Communication</td><td>Fact-check report + verification toolkit</td><td>6 hrs</td></tr>
+      <tr><td>9. Professional Development & Entrepreneurship</td><td>Media kit + rate card + business model canvas</td><td>6 hrs</td></tr>
+      <tr><td>10. Capstone</td><td>Integrated campaign with 5 assets</td><td>12 hrs</td></tr>
+    </table>
+    <div style="text-align:center;margin-top:20px;">
+      <button class="btn btn-primary" onclick="showSection('m1')">Start Module 1 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 1 -->
+<div class="section" id="m1">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">1</div>
+      <div class="module-title-wrap">
+        <h2>Digital Storytelling & Cultural Identity</h2>
+        <div class="meta">⏱ 6 hours • 🎯 Deliverable: Personal Story Arc + Cultural Asset Map</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 1.1 — The Power of Hadithi</h4>
+      <p>Duration: 18:30 • Why East African oral tradition is your competitive advantage in digital media</p>
+    </div>
+
+    <h3>1.1 What Is Digital Storytelling?</h3>
+    <p>Digital storytelling is the practice of combining narrative, media, and technology to communicate ideas, preserve culture, and mobilize communities. It is not "making videos." It is <strong>structuring experience into meaning</strong>.</p>
+    <p>In East Africa, storytelling (hadithi) is not new. It is ancient. Elders at the baraza, mothers at the fireside, griots across the Sahel — all practiced multimodal narrative before the smartphone existed. Your job is not to replace this tradition. It is to <strong>extend it into digital space</strong>.</p>
+
+    <h3>1.2 The Seven Elements of Digital Storytelling</h3>
+    <p>Adapted from the Center for Digital Storytelling (Berkeley), refined for East African contexts:</p>
+    <ol style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+      <li><strong>Point of View</strong> — Whose eyes see this story? A Maasai elder? A Zanzibari fish vendor? A Dar es Salaam Uber driver?</li>
+      <li><strong>Dramatic Question</strong> — What tension keeps the audience watching? "Will the coral reef survive the new hotel?"</li>
+      <li><strong>Emotional Content</strong> — What do we feel? Joy, grief, anger, hope. Without emotion, information is noise.</li>
+      <li><strong>Voice</strong> — Your natural speaking voice, not BBC English. Kiswahili, Kichaga, Kinyarwanda — your language is your power.</li>
+      <li><strong>Soundtrack</strong> — Taarab, bongo flava, ngoma drums, or ambient market sound. Audio sets cultural location instantly.</li>
+      <li><strong>Economy</strong> — Two minutes is often stronger than twenty. Cut what does not serve the dramatic question.</li>
+      <li><strong>Pacing</strong> — Rural stories breathe slowly. Urban stories pulse fast. Match rhythm to place.</li>
+    </ol>
+
+    <h3>1.3 Cultural Identity as a Content Asset</h3>
+    <p>Most African creators imitate Western formats: reaction videos, pranks, "day in my life" vlogs. This is not wrong, but it is <strong>undifferentiated</strong>. Your cultural specificity is your moat.</p>
+    <p><strong>Case Study: Sauti za Busara, Zanzibar</strong></p>
+    <p>The annual music festival in Stone Town does not try to be Coachella. It is proudly Swahili-coastal. Dhow races precede concerts. Bi Kidude footage plays between sets. The result? A globally recognized brand that cannot be replicated in Los Angeles. Your content should work the same way.</p>
+
+    <h3>1.4 The Personal Story Arc Exercise</h3>
+    <p>Before you tell anyone else's story, you must know your own. This exercise creates your "origin narrative" — the bio that makes people trust you.</p>
+    <table>
+      <tr><th>Prompt</th><th>Your Answer (1 sentence)</th></tr>
+      <tr><td>Where were you born, and what was the landscape like?</td><td><em>Example: I was born in Moshi, where Kilimanjaro dominates every window.</em></td></tr>
+      <tr><td>What did your family do for work?</td><td><em>Example: My mother sold kitenge at Kariakoo market; my father drove daladala.</em></td></tr>
+      <tr><td>What is a cultural practice you thought was universal until you left home?</td><td><em>Example: I thought every child learned to climb coconut trees.</em></td></tr>
+      <tr><td>What injustice makes you angry?</td><td><em>Example: Foreign documentaries that show only poverty in Tanzania.</em></td></tr>
+      <tr><td>What change do you want to see in 10 years?</td><td><em>Example: Every Tanzanian village with a trained community reporter.</em></td></tr>
+    </table>
+
+    <h3>1.5 The Cultural Asset Map</h3>
+    <p>This is a visual inventory of everything in your environment that can become content. It prevents "I have nothing to film" syndrome.</p>
+    <p><strong>Categories to map:</strong></p>
+    <ul>
+      <li><strong>Natural:</strong> Landscapes, wildlife, weather patterns, agricultural cycles</li>
+      <li><strong>Built:</strong> Architecture, markets, transport, public spaces, religious buildings</li>
+      <li><strong>Social:</strong> Festivals, ceremonies, sports, food preparation, craft production</li>
+      <li><strong>Oral:</strong> Proverbs, songs, poetry, jokes, family histories</li>
+      <li><strong>Material:</strong> Clothing, tools, jewelry, body art, household objects</li>
+    </ul>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 1.2 — Cultural Asset Mapping Workshop</h4>
+      <p>Duration: 22:00 • Walkthrough: Mapping a Tanzanian village for 30 days of content</p>
+    </div>
+
+    <h3>1.6 Practical Exercise: Build Your Origin Story (60 minutes)</h3>
+    <div class="checklist" id="m1-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm1', 0)">
+        <div class="check-box" id="m1-c0"></div>
+        <div class="check-text">Write your 5-sentence origin story using the prompts above</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm1', 1)">
+        <div class="check-box" id="m1-c1"></div>
+        <div class="check-text">Record yourself reading it aloud in your mother tongue (2 min max)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm1', 2)">
+        <div class="check-box" id="m1-c2"></div>
+        <div class="check-text">Create a Cultural Asset Map with at least 15 items across 3 categories</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm1', 3)">
+        <div class="check-box" id="m1-c3"></div>
+        <div class="check-text">Identify 3 "hadithi" from your family or community that have never been recorded</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm1', 4)">
+        <div class="check-box" id="m1-c4"></div>
+        <div class="check-text">Write a 100-word "dramatic question" for one of those stories</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m1')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m2')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 2 -->
+<div class="section" id="m2">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">2</div>
+      <div class="module-title-wrap">
+        <h2>Mobile Journalism & Field Reporting</h2>
+        <div class="meta">⏱ 8 hours • 🎯 Deliverable: 3-piece mobile news package</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 2.1 — The Phone as Newsroom</h4>
+      <p>Duration: 24:00 • How BBC Africa, CGTN, and A24 Media use smartphones in the field</p>
+    </div>
+
+    <h3>2.1 What Is Mobile Journalism (MoJo)?</h3>
+    <p>Mobile journalism is the practice of gathering, editing, and publishing news using only a smartphone. It is not "amateur journalism." It is <strong>professional journalism on lightweight infrastructure</strong>.</p>
+    <p>In East Africa, MoJo is not a downgrade. It is an upgrade. Traditional broadcast cameras attract attention, require permits, and need security. A phone is invisible. You can film in a market, a hospital corridor, or a political rally without being stopped.</p>
+
+    <h3>2.2 The Mobile Reporter's Kit</h3>
+    <table>
+      <tr><th>Item</th><th>Purpose</th><th>Cost (TZS)</th></tr>
+      <tr><td>Smartphone with 4K video</td><td>Primary camera, editor, publisher</td><td>Owned</td></tr>
+      <tr><td>Clip-on microphone (Rode SmartLav+ or Boya BY-M1)</td><td>Clean audio in wind and crowds</td><td>45,000 – 85,000</td></tr>
+      <tr><td>Mini tripod / phone grip</td><td>Stable shots, hands-free interviews</td><td>25,000 – 50,000</td></tr>
+      <tr><td>Power bank (20,000mAh)</td><td>Full-day field power</td><td>35,000 – 60,000</td></tr>
+      <tr><td>Notebook and pen</td><td>Backup when phone dies; legal protection</td><td>3,000</td></tr>
+      <tr><td>Press jacket or visible ID</td><td>Access, safety, credibility</td><td>15,000</td></tr>
+    </table>
+
+    <h3>2.3 The 3-Piece News Package</h3>
+    <p>Every story you file from the field should contain three elements. This is the standard for BBC Africa, Reuters, and all major wires:</p>
+    <ol style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+      <li><strong>Video (60–90 seconds)</strong> — Establishing shot, sequences of action, interview clip, cutaways. Narration or nat sound.</li>
+      <li><strong>Photography (3–5 images)</strong> — Hero shot, detail shot, portrait, wide context, action moment. Caption each with WHO, WHAT, WHERE, WHEN.</li>
+      <li><strong>Text (200–400 words)</strong> — Lede, nut graph, quote, context, kicker. Written for mobile reading: short paragraphs, strong verbs.</li>
+    </ol>
+
+    <h3>2.4 Field Reporting Protocols</h3>
+    <p><strong>Before leaving:</strong></p>
+    <ul>
+      <li>Charge phone to 100%. Clear storage. Update apps.</li>
+      <li>Research location: Who controls access? What is the security situation?</li>
+      <li>Inform someone of your route and expected return time.</li>
+      <li>Prepare 5 questions. Never go in blank.</li>
+    </ul>
+    <p><strong>On location:</strong></p>
+    <ul>
+      <li>Shoot establishing shot first. If you are removed, you have context.</li>
+      <li>Record 30 seconds of "room tone" — ambient sound with no talking. Essential for editing.</li>
+      <li>Ask subjects to state and spell their full name, title, and location on camera.</li>
+      <li>Photograph documents, signs, license plates — evidence that supports the narrative.</li>
+    </ul>
+    <p><strong>After filing:</strong></p>
+    <ul>
+      <li>Back up everything to cloud + physical storage before sleeping.</li>
+      <li>Write a "story behind the story" note for your editor: what you saw, what you could not film, what felt dangerous.</li>
+    </ul>
+
+    <h3>2.5 Case Study: Covering Elections in Tanzania</h3>
+    <p>During the 2020 general election, foreign journalists faced accreditation delays and movement restrictions. Local mobile journalists filed continuously using WhatsApp, Telegram, and Twitter. The key techniques:</p>
+    <ul>
+      <li><strong>Live tweeting</strong> with geotags from polling stations</li>
+      <li><strong>Vertical video</strong> for Instagram Stories and WhatsApp Status — where citizens actually consume news</li>
+      <li><strong>Voice notes</strong> to editors when bandwidth was too low for video upload</li>
+      <li><strong>Encrypted backup</strong> to Signal or Telegram Saved Messages when devices were searched</li>
+    </ul>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 2.2 — Editing a News Package on CapCut</h4>
+      <p>Duration: 28:00 • Step-by-step: import, sequence, add lower thirds, export for 3 platforms</p>
+    </div>
+
+    <h3>2.6 Practical Exercise: Field Assignment (120 minutes)</h3>
+    <div class="checklist" id="m2-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm2', 0)">
+        <div class="check-box" id="m2-c0"></div>
+        <div class="check-text">Choose a location in your community (market, school, clinic, farm, workshop)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm2', 1)">
+        <div class="check-box" id="m2-c1"></div>
+        <div class="check-text">Film a 90-second video with at least 5 different shots (wide, medium, close, detail, interview)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm2', 2)">
+        <div class="check-box" id="m2-c2"></div>
+        <div class="check-text">Take 5 photographs with complete captions (WHO, WHAT, WHERE, WHEN)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm2', 3)">
+        <div class="check-box" id="m2-c3"></div>
+        <div class="check-text">Write a 300-word news story with lede, quote, and context</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm2', 4)">
+        <div class="check-box" id="m2-c4"></div>
+        <div class="check-text">Edit the video on your phone. Add lower third with subject name and location</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm2', 5)">
+        <div class="check-box" id="m2-c5"></div>
+        <div class="check-text">Publish to one platform (TikTok, Instagram Reels, X, or WhatsApp Status)</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m2')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m3')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="section" id="m3">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">3</div>
+      <div class="module-title-wrap">
+        <h2>Audio-Visual Language & Composition</h2>
+        <div class="meta">⏱ 6 hours • 🎯 Deliverable: Shot list + 20-image visual essay</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 3.1 — Reading Images Like a Cinematographer</h4>
+      <p>Duration: 20:00 • Frame, line, color, rhythm: the grammar of visual communication</p>
+    </div>
+
+    <h3>3.1 Why Composition Matters More Than Equipment</h3>
+    <p>A $5,000 camera in careless hands produces garbage. A $200 phone in trained hands produces art. Composition is the difference. It is the arrangement of elements within the frame to create meaning, emotion, and hierarchy.</p>
+    <p>East African visual traditions already understand this. Kanga cloth uses border framing and central motif. Tingatinga painting uses flat perspective and bold color blocks. Makonde sculpture uses negative space. You are not learning "Western rules." You are learning <strong>universal principles that your culture already practices</strong>.</p>
+
+    <h3>3.2 The Six Rules of Composition (and When to Break Them)</h3>
+    <table>
+      <tr><th>Rule</th><th>What It Does</th><th>When to Break It</th></tr>
+      <tr><td><strong>Rule of Thirds</strong></td><td>Place subject at intersection points for balance</td><td>Centered symmetry for authority (portraits of elders, leaders)</td></tr>
+      <tr><td><strong>Leading Lines</strong></td><td>Use roads, rivers, arms, shadows to guide eye to subject</td><td>Chaos and confusion for documentary tension</td></tr>
+      <tr><td><strong>Framing</strong></td><td>Use doorways, windows, trees to isolate subject</td><td>Open frame for freedom, possibility, migration</td></tr>
+      <tr><td><strong>Depth</strong></td><td>Foreground, midground, background create 3D space</td><td>Flatness for graphic design, posters, patterns</td></tr>
+      <tr><td><strong>Symmetry</strong></td><td>Mirror balance creates calm and order</td><td>Asymmetry for dynamism, action, youth culture</td></tr>
+      <tr><td><strong>Negative Space</strong></td><td>Empty area around subject creates focus and breathing room</td><td>Filled frame for abundance, crowds, market energy</td></tr>
+    </table>
+
+    <h3>3.3 Color as Cultural Code</h3>
+    <p>Color does not mean the same thing everywhere. In global media, "red" means danger or love. In Maasai culture, red means bravery and unity. In Swahili coastal culture, green means fertility and Islamic faith. In mourning contexts, white (not black) is the color of grief in many East African communities.</p>
+    <p><strong>Exercise:</strong> Before you color-grade a video or design a poster, ask: What does this color mean to <em>my</em> audience, not to a Hollywood audience?</p>
+
+    <h3>3.4 The Shot List: Your Pre-Production Bible</h3>
+    <p>A shot list is a written inventory of every image you need before you press record. It prevents missing critical footage and saves hours in editing.</p>
+    <table>
+      <tr><th>Shot Code</th><th>Description</th><th>Purpose</th></tr>
+      <tr><td>WS-01</td><td>Wide shot: fisherman pushing dhow into sunrise</td><td>Establish location, time, mood</td></tr>
+      <tr><td>MS-01</td><td>Medium shot: hands repairing net</td><td>Introduce activity, show skill</td></tr>
+      <tr><td>CU-01</td><td>Close-up: weathered face looking at horizon</td><td>Emotion, character, humanity</td></tr>
+      <tr><td>ECU-01</td><td>Extreme close-up: fish scales catching light</td><td>Texture, detail, beauty</td></tr>
+      <tr><td>OTS-01</td><td>Over-the-shoulder: captain reading water</td><td>Point of view, expertise</td></tr>
+      <tr><td>PAN-01</td><td>Pan: coastline from north to south</td><td>Scale, geography, context</td></tr>
+      <tr><td>SEQ-01</td><td>Sequence: cast net → sink → pull → sort</td><td>Process, narrative, action</td></tr>
+    </table>
+
+    <h3>3.5 Building a Visual Essay</h3>
+    <p>A visual essay is a sequence of 15–25 images that together tell one story. It is not a random photo album. It has structure:</p>
+    <ul>
+      <li><strong>Opening (Images 1–3):</strong> Establishing wide shots. Where are we? What world is this?</li>
+      <li><strong>Introduction (Images 4–7):</strong> Medium shots of people. Who is the story about?</li>
+      <li><strong>Development (Images 8–14):</strong> Action, process, conflict. What is happening?</li>
+      <li><strong>Climax (Images 15–18):</strong> Emotional peak. Close-ups, decisive moments.</li>
+      <li><strong>Resolution (Images 19–22):</strong> Consequence, continuation, or quiet aftermath.</li>
+      <li><strong>Closing (Images 23–25):</strong> Return to wide shot, but changed. The world after the story.</li>
+    </ul>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 3.2 — Editing a Visual Essay on Lightroom Mobile</h4>
+      <p>Duration: 26:00 • Color grading, cropping for emotion, sequencing for narrative flow</p>
+    </div>
+
+    <h3>3.6 Practical Exercise: The Visual Essay (90 minutes)</h3>
+    <div class="checklist" id="m3-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm3', 0)">
+        <div class="check-box" id="m3-c0"></div>
+        <div class="check-text">Choose one subject: a person, a place, or a process in your community</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm3', 1)">
+        <div class="check-box" id="m3-c1"></div>
+        <div class="check-text">Write a 10-shot shot list with codes, descriptions, and purposes</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm3', 2)">
+        <div class="check-box" id="m3-c2"></div>
+        <div class="check-text">Shoot 25+ images following the visual essay structure</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm3', 3)">
+        <div class="check-box" id="m3-c3"></div>
+        <div class="check-text">Select and sequence exactly 20 images that tell a coherent story</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm3', 4)">
+        <div class="check-box" id="m3-c4"></div>
+        <div class="check-text">Write a 150-word artist statement explaining your compositional choices</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm3', 5)">
+        <div class="check-box" id="m3-c5"></div>
+        <div class="check-text">Publish as a carousel post (Instagram) or PDF portfolio</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m3')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m4')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="section" id="m4">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">4</div>
+      <div class="module-title-wrap">
+        <h2>Short-Form Film Production</h2>
+        <div class="meta">⏱ 10 hours • 🎯 Deliverable: 90-second documentary short</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 4.1 — The 90-Second Documentary</h4>
+      <p>Duration: 26:00 • Structure, pacing, and emotional arc in ultra-short format</p>
+    </div>
+
+    <h3>4.1 Why 90 Seconds?</h3>
+    <p>TikTok, Instagram Reels, and YouTube Shorts have trained audiences to decide within 3 seconds whether to keep watching. A 90-second film is not a "small" film. It is a <strong>distilled</strong> film. Every frame must earn its place.</p>
+    <p>For East African communicators, this format is revolutionary. Traditional broadcast documentaries require funding, permits, and foreign distribution. A 90-second phone documentary requires only courage and craft. It can travel globally before breakfast.</p>
+
+    <h3>4.2 The 90-Second Structure</h3>
+    <table>
+      <tr><th>Segment</th><th>Time</th><th>Content</th><th>Example</th></tr>
+      <tr><td><strong>Hook</strong></td><td>0–3 sec</td><td>Visual or audio shock. A question. A sound. A face.</td><td>Close-up of a hand pulling a plastic bag from a fish's mouth.</td></tr>
+      <tr><td><strong>Context</strong></td><td>3–15 sec</td><td>Where are we? Who is this? Why should we care?</td><td>Wide shot of Dar es Salaam fish market. Voice: "Every morning, 500 trucks leave here."</td></tr>
+      <tr><td><strong>Conflict</strong></td><td>15–45 sec</td><td>The problem. The tension. The obstacle.</td><td>Interview with fisherman: "The plastic is in the fish. The fish is in us."</td></tr>
+      <tr><td><strong>Turn</strong></td><td>45–60 sec</td><td>The moment something changes. Hope or deeper trouble.</td><td>A young woman sorting recyclables. She looks at camera. Smile.</td></tr>
+      <tr><td><strong>Resolution</strong></td><td>60–80 sec</td><td>What now? What is the consequence?</td><td>Text overlay: "This market recycles 2 tonnes daily."</td></tr>
+      <tr><td><strong>Kicker</strong></td><td>80–90 sec</td><td>The final image that haunts or inspires.</td><td>Sunset over clean water. No sound. Just light.</td></tr>
+    </table>
+
+    <h3>4.3 Pre-Production: The Treatment Document</h3>
+    <p>Before you film, write one page. This is your "treatment" — the document that keeps you focused when you are tired, confused, or pressured.</p>
+    <p><strong>Treatment Template:</strong></p>
+    <ul>
+      <li><strong>Title:</strong> Working title and one-line description</li>
+      <li><strong>Logline:</strong> One sentence summarizing the story (character + conflict + stakes)</li>
+      <li><strong>Theme:</strong> The universal idea (e.g., "intergenerational knowledge," "environmental justice")</li>
+      <li><strong>Characters:</strong> 1–3 people. Name, age, occupation, relationship to theme</li>
+      <li><strong>Locations:</strong> Where you will film. Permission status. Safety notes.</li>
+      <li><strong>Visual approach:</strong> Color palette, camera movement, interview style</li>
+      <li><strong>Audio approach:</strong> Music, ambient sound, voice-over, silence</li>
+      <li><strong>Deliverables:</strong> 90-sec film + 3 stills + 100-word synopsis</li>
+    </ul>
+
+    <h3>4.4 Interview Technique for Documentary</h3>
+    <p>Bad interviews kill good films. Here is the East African mobile documentary method:</p>
+    <ol style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+      <li><strong>Never start with the camera.</strong> Talk for 10 minutes off-camera. Build trust. Explain exactly how the footage will be used.</li>
+      <li><strong>Ask them to show, not just tell.</strong> "Can you demonstrate how you do that?" Action footage is always better than talking heads.</li>
+      <li><strong>Use the "silent question."</strong> After they answer, nod and wait. Most people fill silence with their most honest thought.</li>
+      <li><strong>Record "wild sound."</strong> 60 seconds of ambient audio at every location. It saves your edit.</li>
+      <li><strong>Get a signed release.</strong> A simple note: "I consent to being filmed and the footage being used for [purpose]." Date, signature, phone number. Photograph it.</li>
+    </ol>
+
+    <h3>4.5 Case Study: "Zilizopendwa" — Restoring Tanzanian Music Archives</h3>
+    <p>A 90-second documentary by a Dar es Salaam creator about an elder restoring vinyl records from the 1970s. No narration. Only ambient sound, close-ups of the record player, and one interview clip. The film reached 2.3 million views on TikTok and led to a BBC Africa feature. The creator had no formal training. Only this structure.</p>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 4.2 — Editing Documentary on CapCut PC</h4>
+      <p>Duration: 30:00 • J-cuts, L-cuts, color grading, music mixing, export settings</p>
+    </div>
+
+    <h3>4.6 Practical Exercise: Produce Your 90-Second Documentary (180 minutes)</h3>
+    <div class="checklist" id="m4-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm4', 0)">
+        <div class="check-box" id="m4-c0"></div>
+        <div class="check-text">Write a one-page treatment using the template above</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm4', 1)">
+        <div class="check-box" id="m4-c1"></div>
+        <div class="check-text">Create a 12-shot shot list with timecodes for a 90-second film</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm4', 2)">
+        <div class="check-box" id="m4-c2"></div>
+        <div class="check-text">Conduct and film one interview using the 5 techniques above</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm4', 3)">
+        <div class="check-box" id="m4-c3"></div>
+        <div class="check-text">Capture at least 5 minutes of B-roll (action, environment, detail shots)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm4', 4)">
+        <div class="check-box" id="m4-c4"></div>
+        <div class="check-text">Edit to exactly 90 seconds with J-cuts or L-cuts</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm4', 5)">
+        <div class="check-box" id="m4-c5"></div>
+        <div class="check-text">Add music from a royalty-free East African source or original ambient audio</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm4', 6)">
+        <div class="check-box" id="m4-c6"></div>
+        <div class="check-text">Export in 1080p, publish to one platform, and write a 100-word synopsis</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m4')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m5')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="section" id="m5">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">5</div>
+      <div class="module-title-wrap">
+        <h2>Social Media & Platform Strategy</h2>
+        <div class="meta">⏱ 6 hours • 🎯 Deliverable: 30-day content calendar + 3 platform profiles</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 5.1 — Platform Ecology in East Africa</h4>
+      <p>Duration: 22:00 • Where Tanzanians actually spend time, and what algorithm behavior means for you</p>
+    </div>
+
+    <h3>5.1 The East African Platform Landscape (2026)</h3>
+    <p>Do not build strategy for platforms your audience does not use. Here is the reality:</p>
+    <table>
+      <tr><th>Platform</th><th>Primary Users</th><th>Content Type</th><th>Monetization</th><th>Risk Level</th></tr>
+      <tr><td><strong>WhatsApp</strong></td><td>All ages, rural + urban</td><td>Status updates, groups, catalogs</td><td>Direct sales, subscriptions</td><td>Low</td></tr>
+      <tr><td><strong>Instagram</strong></td><td>18–35, urban, female-skewed</td><td>Reels, carousels, Stories</td><td>Brand deals, affiliate</td><td>Medium</td></tr>
+      <tr><td><strong>TikTok</strong></td><td>16–30, urban, gender-balanced</td><td>Short video, trends, duets</td><td>Creator Fund, live gifts</td><td>Medium</td></tr>
+      <tr><td><strong>X (Twitter)</strong></td><td>25–45, journalists, professionals</td><td>Threads, news, commentary</td><td>Subscriptions, tips</td><td>High</td></tr>
+      <tr><td><strong>YouTube</strong></td><td>18–45, mixed</td><td>Long-form, tutorials, docs</td><td>AdSense, memberships</td><td>Low</td></tr>
+      <tr><td><strong>LinkedIn</strong></td><td>25–50, corporate, diaspora</td><td>Articles, career content</td><td>Consulting, recruiting</td><td>Low</td></tr>
+      <tr><td><strong>Bluesky</strong></td><td>Early adopters, journalists</td><td>Threads, real-time news</td><td>None yet</td><td>Medium</td></tr>
+    </table>
+
+    <h3>5.2 The Algorithm Is Not Magic. It Is a Mirror.</h3>
+    <p>Algorithms do not "promote" or "suppress" content randomly. They predict what keeps a user on the platform longest. Your job is to make content that triggers the prediction signals:</p>
+    <ul>
+      <li><strong>Watch time / scroll time:</strong> Hook in 1 second. Deliver value in 3. Pay off in 30.</li>
+      <li><strong>Engagement velocity:</strong> Likes, comments, shares, saves in the first 30 minutes. Post when your audience is awake and active.</li>
+      <li><strong>Completion rate:</strong> For video, did they watch to the end? Structure for rewatch (text too fast to read on first pass).</li>
+      <li><strong>Return rate:</strong> Do they come back to your profile? Consistency and series content build this.</li>
+    </ul>
+
+    <h3>5.3 The Content Pillars System</h3>
+    <p>Random posting creates random results. Every creator needs 3–4 content pillars — repeatable themes that build audience expectation and reduce creative fatigue.</p>
+    <p><strong>Example: A Tanzanian Food Creator</strong></p>
+    <ul>
+      <li><strong>Pillar 1: Recipe Reels (40%)</strong> — 30-sec cooking tutorials with Swahili voiceover</li>
+      <li><strong>Pillar 2: Market Tours (25%)</strong> — Visiting Kariakoo, Kivukoni, Arusha Central Market</li>
+      <li><strong>Pillar 3: Food History (20%)</strong> — Origin stories of pilau, ugali, chapati, Zanzibar pizza</li>
+      <li><strong>Pillar 4: Personal / Behind-scenes (15%)</strong> — Family meals, kitchen fails, Q&A</li>
+    </ul>
+
+    <h3>5.4 The 30-Day Content Calendar</h3>
+    <p>A real calendar is not "post every day." It is a strategic sequence that builds momentum:</p>
+    <table>
+      <tr><th>Week</th><th>Theme</th><th>Post Types</th><th>Goal</th></tr>
+      <tr><td>Week 1</td><td>Introduction & Trust</td><td>3 Reels (origin story, process, values)</td><td>Follower baseline + algorithm learning</td></tr>
+      <tr><td>Week 2</td><td>Value & Education</td><td>2 Carousels, 1 Reel, 1 Story series</td><td>Saves and shares (algorithm signal)</td></tr>
+      <tr><td>Week 3</td><td>Community & Proof</td><td>1 UGC feature, 1 Q&A, 2 Reels</td><td>Comments and DMs (engagement signal)</td></tr>
+      <tr><td>Week 4</td><td>Conversion & Growth</td><td>1 CTA post, 1 collaboration, 2 Reels</td><td>Email signups, sales, or partnership leads</td></tr>
+    </table>
+
+    <h3>5.5 Platform-Specific Optimization</h3>
+    <p><strong>Instagram Reels:</strong> 9:16 vertical. Text on screen (80% watch without sound). Hook in frame 1. Trending audio boosts reach by 20–40%.</p>
+    <p><strong>TikTok:</strong> Authenticity over polish. "Filmed on phone" performs better than studio quality. Reply to comments with video. Use TikTok Studio for analytics.</p>
+    <p><strong>X / Twitter:</strong> Threads for depth. One strong opinion per post. Post at 7–9 AM and 6–8 PM EAT. Use 1–2 images for 35% more engagement.</p>
+    <p><strong>WhatsApp Status:</strong> The most underrated platform. 24-hour ephemeral content with 100% reach to contacts. Use for: daily behind-scenes, limited offers, event reminders, proof of work.</p>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 5.2 — Building a Content Calendar in Google Sheets</h4>
+      <p>Duration: 24:00 • Template walkthrough, automation, batching, and scheduling tools</p>
+    </div>
+
+    <h3>5.6 Practical Exercise: Launch Strategy (90 minutes)</h3>
+    <div class="checklist" id="m5-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm5', 0)">
+        <div class="check-box" id="m5-c0"></div>
+        <div class="check-text">Define your 3 content pillars with 2 example post ideas each</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm5', 1)">
+        <div class="check-box" id="m5-c1"></div>
+        <div class="check-text">Choose your primary platform and justify the choice with audience data</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm5', 2)">
+        <div class="check-box" id="m5-c2"></div>
+        <div class="check-text">Write a 30-day content calendar with 12 posts (dates, formats, captions drafted)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm5', 3)">
+        <div class="check-box" id="m5-c3"></div>
+        <div class="check-text">Create or optimize 3 platform profiles (bio, link, highlight covers / pinned content)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm5', 4)">
+        <div class="check-box" id="m5-c4"></div>
+        <div class="check-text">Draft 5 hooks using the "pattern interrupt" formula (question, stat, contrast, story, bold claim)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm5', 5)">
+        <div class="check-box" id="m5-c5"></div>
+        <div class="check-text">Set up a simple analytics tracker (weekly followers, top post, engagement rate)</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m5')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m6')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 6 -->
+<div class="section" id="m6">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">6</div>
+      <div class="module-title-wrap">
+        <h2>Integrated Content Strategy</h2>
+        <div class="meta">⏱ 8 hours • 🎯 Deliverable: Cross-platform campaign plan for real client</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 6.1 — Campaign Architecture</h4>
+      <p>Duration: 26:00 • How to design a multi-channel campaign that feels unified, not repetitive</p>
+    </div>
+
+    <h3>6.1 From Posting to Campaigning</h3>
+    <p>A content creator posts. A strategist campaigns. The difference is <strong>integration</strong> — every piece of content serves a shared objective, reaches a specific audience segment, and drives a measurable action.</p>
+    <p>This module teaches you to think like a communications agency. You will build a real campaign plan for a real client (or your own brand). This is the document that wins government contracts, NGO grants, and corporate retainers.</p>
+
+    <h3>6.2 The Campaign Brief Template</h3>
+    <p>Every campaign starts with one page. If you cannot say it in one page, you do not understand it.</p>
+    <table>
+      <tr><th>Section</th><th>Question</th><th>Example</th></tr>
+      <tr><td><strong>Objective</strong></td><td>What must change?</td><td>Increase youth voter registration in Dodoma by 15%.</td></tr>
+      <tr><td><strong>Audience</strong></td><td>Who must act?</td><td>18–25 first-time voters in urban Dodoma, TikTok primary.</td></tr>
+      <tr><td><strong>Message</strong></td><td>What must they believe?</td><td>"Your vote is your voice. Registration takes 10 minutes."</td></tr>
+      <tr><td><strong>Channel Mix</strong></td><td>Where do we reach them?</td><td>TikTok (awareness), WhatsApp (action), Radio (trust).</td></tr>
+      <tr><td><strong>KPIs</strong></td><td>How do we know it worked?</td><td>50K video views, 2K link clicks, 500 confirmed registrations.</td></tr>
+      <tr><td><strong>Budget</strong></td><td>What do we have?</td><td>TSh 2M (creator fees, boosted posts, printing).</td></tr>
+      <tr><td><strong>Timeline</strong></td><td>When does it happen?</td><td>4 weeks: prep → launch → intensity → sustain.</td></tr>
+      <tr><td><strong>Risks</strong></td><td>What could go wrong?</td><td>Platform ban, misinformation, low turnout, weather.</td></tr>
+    </table>
+
+    <h3>6.3 The Content Ecosystem Model</h3>
+    <p>Do not post the same thing everywhere. Create a <strong>content ecosystem</strong> where each platform plays a different role:</p>
+    <ul>
+      <li><strong>Discovery Platform (TikTok / Instagram):</strong> Short, emotional, shareable. Goal: reach new audiences. Metric: views, shares.</li>
+      <li><strong>Engagement Platform (X / Facebook):</strong> Conversational, informational, community-building. Goal: deepen relationship. Metric: comments, DMs.</li>
+      <li><strong>Conversion Platform (WhatsApp / Website):</strong> Direct, actionable, transactional. Goal: drive specific action. Metric: clicks, signups, sales.</li>
+      <li><strong>Authority Platform (LinkedIn / YouTube):</strong> Long-form, professional, evergreen. Goal: establish credibility. Metric: saves, subscribers.</li>
+    </ul>
+
+    <h3>6.4 The Campaign Content Matrix</h3>
+    <p>For a 4-week campaign, you need a matrix that maps content type to platform to objective:</p>
+    <table>
+      <tr><th>Week</th><th>TikTok</th><th>Instagram</th><th>WhatsApp</th><th>Radio</th></tr>
+      <tr><td>1: Tease</td><td>Mystery hook: "Something big is coming to Dodoma"</td><td>Countdown Stories</td><td>Status: "Save the date"</td><td>—</td></tr>
+      <tr><td>2: Educate</td><td>"How to register in 60 seconds" tutorial</td><td>Carousel: step-by-step</td><td>Direct link to IEC form</td><td>PSA with celebrity voice</td></tr>
+      <tr><td>3: Mobilize</td><td>UGC challenge: #DodomaDecides</td><td>Repost citizen content</td><td>Group broadcast: "Today is the day"</td><td>Live updates from registration centers</td></tr>
+      <tr><td>4: Celebrate</td><td>"We did it" montage</td><td>Thank-you post + results</td><td>Status: "You made history"</td><td>Thank-you message + next steps</td></tr>
+    </table>
+
+    <h3>6.5 Case Study: Twaweza's "Uwezo" Education Campaign</h3>
+    <p>Twaweza East Africa ran a multi-year campaign to improve learning outcomes. Their content strategy integrated:</p>
+    <ul>
+      <li><strong>Data storytelling:</strong> Infographics showing literacy rates by district</li>
+      <li><strong>Citizen reporting:</strong> Ushahidi-based maps of school conditions</li>
+      <li><strong>Radio drama:</strong> Serialized programs on community radio in 4 languages</li>
+      <li><strong>Social media:</strong> Short videos of parent testimonials</li>
+      <li><strong>Policy briefs:</strong> PDF reports for MPs and ministry officials</li>
+    </ul>
+    <p>The result: measurable policy changes in 3 countries. The lesson: <strong>one message, many formats, each suited to its channel</strong>.</p>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 6.2 — Building a Campaign in Canva + Google Sheets</h4>
+      <p>Duration: 28:00 • Visual identity system, content templates, scheduling, and budget tracker</p>
+    </div>
+
+    <h3>6.6 Practical Exercise: Design a Real Campaign (120 minutes)</h3>
+    <div class="checklist" id="m6-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm6', 0)">
+        <div class="check-box" id="m6-c0"></div>
+        <div class="check-text">Choose a real client or cause (NGO, government program, local business, or your brand)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm6', 1)">
+        <div class="check-box" id="m6-c1"></div>
+        <div class="check-text">Complete the one-page campaign brief template above</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm6', 2)">
+        <div class="check-box" id="m6-c2"></div>
+        <div class="check-text">Design a 4-week content matrix with at least 3 platforms and 16 content pieces</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm6', 3)">
+        <div class="check-box" id="m6-c3"></div>
+        <div class="check-text">Create 3 sample assets: one video script, one carousel design, one WhatsApp broadcast text</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm6', 4)">
+        <div class="check-box" id="m6-c4"></div>
+        <div class="check-text">Write a measurement plan: what you track weekly, how you report to the client</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm6', 5)">
+        <div class="check-box" id="m6-c5"></div>
+        <div class="check-text">Present the campaign plan to a peer or mentor and collect feedback</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m6')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m7')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 7 -->
+<div class="section" id="m7">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">7</div>
+      <div class="module-title-wrap">
+        <h2>Digital Safety & Professional Ethics</h2>
+        <div class="meta">⏱ 4 hours • 🎯 Deliverable: Personal security audit + ethics policy</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 7.1 — Threat Modeling for East African Creators</h4>
+      <p>Duration: 20:00 • Surveillance, doxxing, platform bans, and physical safety protocols</p>
+    </div>
+
+    <h3>7.1 Safety Is Not Paranoia. It Is Professionalism.</h3>
+    <p>Every creator in East Africa faces risks that Western courses ignore: SIM swap attacks, politically motivated reporting, community backlash, and platform content removal without explanation. This module gives you a <strong>practical security system</strong> that costs nothing and saves everything.</p>
+
+    <h3>7.2 The Five Threat Categories</h3>
+    <table>
+      <tr><th>Category</th><th>Example</th><th>Mitigation</th></tr>
+      <tr><td><strong>Digital</strong></td><td>Hacked accounts, SIM swap, phishing</td><td>2FA on all accounts, separate email for platforms, password manager</td></tr>
+      <tr><td><strong>Legal</strong></td><td>Defamation suit, cybercrime charges, sedition accusation</td><td>Know the law (Cybercrimes Act, Media Services Act), keep raw footage, never delete drafts</td></tr>
+      <tr><td><strong>Physical</strong></td><td>Harassment at events, threats after publication, device seizure</td><td>Travel in pairs, encrypted backups, "dead man's switch" contacts</td></tr>
+      <tr><td><strong>Psychological</strong></td><td>Burnout, online abuse, trauma from graphic content</td><td>Screen-time limits, peer support groups, professional counseling access</td></tr>
+      <tr><td><strong>Reputational</strong></td><td>Misinformation about you, edited content used against you, client disputes</td><td>Contracts for everything, archive originals, public corrections protocol</td></tr>
+    </table>
+
+    <h3>7.3 The Creator Security Checklist</h3>
+    <p>Complete this once per quarter. It takes 30 minutes.</p>
+    <ul>
+      <li>☐ Enable 2FA on WhatsApp, Instagram, TikTok, X, email, and cloud storage</li>
+      <li>☐ Use a password manager (Bitwarden, free) with unique 16-character passwords</li>
+      <li>☐ Separate "public" phone number from "private" number. Public number on a dual-SIM or secondary device</li>
+      <li>☐ Encrypt sensitive files with VeraCrypt or similar before cloud upload</li>
+      <li>☐ Maintain a "panic contact" — someone who knows your schedule and has your passwords in an emergency envelope</li>
+      <li>☐ Register a domain privately (WHOIS protection) if you run a website</li>
+      <li>☐ Screenshot all platform metrics monthly. Platforms delete data without warning</li>
+      <li>☐ Keep a "clean" device with no sensitive data for border crossings and checkpoints</li>
+    </ul>
+
+    <h3>7.4 Ethics: The Line Between Storytelling and Exploitation</h3>
+    <p>East African creators often film vulnerable people — street children, rural women, disaster survivors — without informed consent. This is not journalism. It is extraction.</p>
+    <p><strong>The Informed Consent Protocol:</strong></p>
+    <ol style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+      <li><strong>Explain the project</strong> in language they understand. Not "documentary." Say: "I am making a video about water problems to show the government. It will be on the internet."</li>
+      <li><strong>Explain the risks.</strong> "Your neighbors might see this. Your boss might see this. Are you okay with that?"</li>
+      <li><strong>Get explicit permission.</strong> On camera, if possible. Written, if literate. Verbal witnessed, if not.</li>
+      <li><strong>Allow withdrawal.</strong> "If you change your mind next week, I will delete your part." And actually do it.</li>
+      <li><strong>Share the benefit.</strong> If the video earns money, share revenue. If it wins awards, credit them. If it drives policy change, tell them.</li>
+    </ol>
+
+    <h3>7.5 TCRA Compliance for Tanzanian Creators</h3>
+    <p>The Tanzania Communications Regulatory Authority (TCRA) has specific requirements for online content. Key rules:</p>
+    <ul>
+      <li>Content must not incite violence, hatred, or discrimination based on ethnicity, religion, or region</li>
+      <li>Online broadcasters (live streaming) must register if reaching significant audience</li>
+      <li>Defamation and cyberbullying provisions apply to social media posts</li>
+      <li>Copyright infringement is actively prosecuted; use only licensed or original music</li>
+    </ul>
+    <p><strong>Best practice:</strong> Treat every post as if it will be read in court. Because someday, it might be.</p>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 7.2 — Setting Up 2FA and Encrypted Backups</h4>
+      <p>Duration: 18:00 • Step-by-step on Android and iOS, plus Signal and ProtonMail setup</p>
+    </div>
+
+    <h3>7.6 Practical Exercise: Security & Ethics Audit (60 minutes)</h3>
+    <div class="checklist" id="m7-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm7', 0)">
+        <div class="check-box" id="m7-c0"></div>
+        <div class="check-text">Run the Creator Security Checklist on all your accounts and devices</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm7', 1)">
+        <div class="check-box" id="m7-c1"></div>
+        <div class="check-text">Write a one-page Personal Ethics Policy: your rules for consent, payment, and representation</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm7', 2)">
+        <div class="check-box" id="m7-c2"></div>
+        <div class="check-text">Create a consent form template in Swahili and English for future interviews</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm7', 3)">
+        <div class="check-box" id="m7-c3"></div>
+        <div class="check-text">Set up 2FA on your 3 most important platforms and screenshot the backup codes</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm7', 4)">
+        <div class="check-box" id="m7-c4"></div>
+        <div class="check-text">Identify your "panic contact" and give them your emergency information</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m7')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m8')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 8 -->
+<div class="section" id="m8">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">8</div>
+      <div class="module-title-wrap">
+        <h2>Media Literacy & Fact-Based Communication</h2>
+        <div class="meta">⏱ 6 hours • 🎯 Deliverable: Fact-check report + verification toolkit</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 8.1 — The Infodemic in East Africa</h4>
+      <p>Duration: 22:00 • How misinformation spreads on WhatsApp, and how to stop it</p>
+    </div>
+
+    <h3>8.1 Why Fact-Checking Is a Survival Skill</h3>
+    <p>During COVID-19, false claims about vaccines killed people. During elections, fake poll results incited violence. During disasters, old photos from other countries redirect aid away from real victims. In East Africa, where WhatsApp is the primary news source for millions, <strong>every creator is either part of the solution or part of the problem</strong>.</p>
+
+    <h3>8.2 The Four Types of False Content</h3>
+    <table>
+      <tr><th>Type</th><th>Definition</th><th>East African Example</th></tr>
+      <tr><td><strong>Misinformation</strong></td><td>False, shared without intent to harm</td><td>"Drinking warm water cures COVID" — shared by a worried aunt</td></tr>
+      <tr><td><strong>Disinformation</strong></td><td>False, created and shared to cause harm</td><td>Fabricated poll results on election night to suppress turnout</td></tr>
+      <tr><td><strong>Malinformation</strong></td><td>True, but shared to cause harm</td><td>Leaked private messages used to humiliate a political opponent</td></tr>
+      <tr><td><strong>Satire / Parody</strong></td><td>Presented as joke, but mistaken as real</td><td>Fake headline from a comedy page reposted as breaking news</td></tr>
+    </table>
+
+    <h3>8.3 The Verification Toolkit</h3>
+    <p>Before you share any image, video, or claim, run it through these checks:</p>
+    <p><strong>1. Source Check</strong></p>
+    <ul>
+      <li>Who created this? What is their track record?</li>
+      <li>Do they have a website, byline history, or verifiable identity?</li>
+      <li>Are they the original source, or are they resharing?</li>
+    </ul>
+    <p><strong>2. Reverse Image Search</strong></p>
+    <ul>
+      <li>Use Google Images or TinEye to find when and where an image first appeared</li>
+      <li>Check if the image is from a different event, country, or year</li>
+      <li>Look for cropping, color changes, or added text that alters meaning</li>
+    </ul>
+    <p><strong>3. Date & Location Verification</strong></p>
+    <ul>
+      <li>Check EXIF data (if available) for original capture date</li>
+      <li>Cross-reference landmarks, language on signs, vehicle plates, vegetation</li>
+      <li>Use Google Earth to verify geography against claimed location</li>
+    </ul>
+    <p><strong>4. Claim Cross-Reference</strong></p>
+    <ul>
+      <li>Check if major outlets (BBC, Daily News, The Citizen, NTV) are reporting the same claim</li>
+      <li>Look for primary sources: government portals, court documents, academic papers</li>
+      <li>Be suspicious of "exclusive" or "breaking" claims that no one else has</li>
+    </ul>
+
+    <h3>8.4 Building a Fact-Check Report</h3>
+    <p>A professional fact-check is not a tweet saying "this is fake." It is a structured document:</p>
+    <table>
+      <tr><th>Section</th><th>Content</th></tr>
+      <tr><td><strong>Claim</strong></td><td>Exact quote or screenshot of the false statement</td></tr>
+      <tr><td><strong>Source</strong></td><td>Where it appeared, who shared it, when</td></tr>
+      <tr><td><strong>Investigation</strong></td><td>Step-by-step verification process with screenshots</td></tr>
+      <tr><td><strong>Evidence</strong></td><td>Original source, contradictory data, expert quote</td></tr>
+      <tr><td><strong>Verdict</strong></td><td>False / Misleading / Partly True / True / Satire</td></tr>
+      <tr><td><strong>Correction</strong></td><td>What is actually true, stated clearly</td></tr>
+      <tr><td><strong>Contact</strong></td><td>Your name, date, method for feedback</td></tr>
+    </table>
+
+    <h3>8.5 Case Study: PesaCheck and Africa Check</h3>
+    <p>PesaCheck, operating in Kenya, Tanzania, and Uganda, has verified thousands of claims. Their method:</p>
+    <ul>
+      <li>Monitor viral claims using CrowdTangle and manual WhatsApp monitoring</li>
+      <li>Verify using primary sources, expert interviews, and data analysis</li>
+      <li>Publish in English and Swahili for maximum reach</li>
+      <li>Partner with Facebook to flag false content on the platform</li>
+    </ul>
+    <p>You can use the same method at community scale. A school. A ward. A WhatsApp group of 256 people.</p>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 8.2 — Reverse Image Search and EXIF Data</h4>
+      <p>Duration: 20:00 • Practical demonstration on phone and laptop</p>
+    </div>
+
+    <h3>8.6 Practical Exercise: Verify and Report (90 minutes)</h3>
+    <div class="checklist" id="m8-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm8', 0)">
+        <div class="check-box" id="m8-c0"></div>
+        <div class="check-text">Find 3 viral claims from your WhatsApp or social media from the past week</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm8', 1)">
+        <div class="check-box" id="m8-c1"></div>
+        <div class="check-text">Run each through the 4 verification checks above</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm8', 2)">
+        <div class="check-box" id="m8-c2"></div>
+        <div class="check-text">Write a complete fact-check report for the most interesting claim</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm8', 3)">
+        <div class="check-box" id="m8-c3"></div>
+        <div class="check-text">Design a one-page "How to Spot Fake News" infographic in Canva</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm8', 4)">
+        <div class="check-box" id="m8-c4"></div>
+        <div class="check-text">Share the fact-check and infographic in one community group; document reactions</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m8')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m9')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 9 -->
+<div class="section" id="m9">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">9</div>
+      <div class="module-title-wrap">
+        <h2>Professional Development & Entrepreneurship</h2>
+        <div class="meta">⏱ 6 hours • 🎯 Deliverable: Media kit + rate card + business model canvas</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 9.1 — From Creator to Business Owner</h4>
+      <p>Duration: 24:00 • Pricing, contracts, taxes, and building a sustainable media practice</p>
+    </div>
+
+    <h3>9.1 The Creator Economy in East Africa</h3>
+    <p>There is a myth that "you cannot make money from content in Tanzania." This is false. The money exists. It is just not in ad revenue. It is in <strong>services, products, and access</strong>.</p>
+    <p>Revenue models that work in East Africa:</p>
+    <ul>
+      <li><strong>Content-for-hire:</strong> Produce videos, photos, and copy for businesses, NGOs, and government</li>
+      <li><strong>Training and workshops:</strong> Teach what you learned in this course to others</li>
+      <li><strong>Event coverage:</strong> Weddings, conferences, product launches, political rallies</li>
+      <li><strong>Digital products:</strong> Presets, templates, e-books, stock footage packs</li>
+      <li><strong>Affiliate and referral:</strong> Camera gear, software, courses (disclose always)</li>
+      <li><strong>Memberships and subscriptions:</strong> Patreon, Ko-fi, WhatsApp premium groups</li>
+      <li><strong>Brand ambassadorship:</strong> Long-term relationships, not one-off posts</li>
+    </ul>
+
+    <h3>9.2 Pricing Your Work</h3>
+    <p>Most East African creators undercharge because they have no benchmark. Here are 2026 market rates for professional work:</p>
+    <table>
+      <tr><th>Service</th><th>Entry Rate (TZS)</th><th>Professional Rate (TZS)</th><th>What Determines Price</th></tr>
+      <tr><td>Social media video (30–60 sec)</td><td>50,000 – 150,000</td><td>300,000 – 800,000</td><td>Script, filming, editing, revisions, music licensing</td></tr>
+      <tr><td>Event highlight reel (3–5 min)</td><td>200,000 – 500,000</td><td>1M – 3M</td><td>Number of cameras, same-day edit, drone</td></tr>
+      <tr><td>Photography half-day</td><td>100,000 – 300,000</td><td>500,000 – 1.5M</td><td>Deliverables, retouching, usage rights</td></tr>
+      <tr><td>Content strategy (monthly retainer)</td><td>200,000 – 500,000</td><td>1M – 3M</td><td>Platforms, posts, reporting, community management</td></tr>
+      <tr><td>Training workshop (half-day)</td><td>150,000 – 400,000</td><td>800,000 – 2M</td><td>Materials, certification, follow-up support</td></tr>
+      <tr><td>Documentary short (5–10 min)</td><td>500,000 – 1.5M</td><td>3M – 10M</td><td>Research days, travel, archive licensing, music</td></tr>
+    </table>
+
+    <h3>9.3 The Media Kit</h3>
+    <p>A media kit is a one-page PDF that convinces a client to hire you in 30 seconds. It contains:</p>
+    <ul>
+      <li><strong>Headline:</strong> Who you are and what you do (one sentence)</li>
+      <li><strong>Photo:</strong> Professional, approachable, culturally appropriate</li>
+      <li><strong>Bio:</strong> 100 words. Origin, expertise, notable clients, mission</li>
+      <li><strong>Services:</strong> 3–5 offerings with one-line descriptions</li>
+      <li><strong>Metrics:</strong> Followers, engagement rate, monthly reach, audience demographics</li>
+      <li><strong>Testimonials:</strong> 2–3 quotes from real clients with names and organizations</li>
+      <li><strong>Contact:</strong> Email, phone, WhatsApp, portfolio link</li>
+    </ul>
+
+    <h3>9.4 Contracts and Invoicing</h3>
+    <p>Never work without a written agreement. Even for friends. Even for "exposure." A simple contract includes:</p>
+    <ol style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+      <li><strong>Scope:</strong> Exactly what you will deliver, in what format, by when</li>
+      <li><strong>Revisions:</strong> How many rounds of changes are included. Additional rounds cost extra.</li>
+      <li><strong>Payment:</strong> Amount, currency, method (bank, mobile money, cash), and schedule (50% upfront is standard)</li>
+      <li><strong>Usage rights:</strong> Can they use it forever? Only for 6 months? Only on Instagram? Specify.</li>
+      <li><strong>Cancellation:</strong> What happens if they cancel after you start work. Kill fee: typically 25–50%.</li>
+      <li><strong>Credit:</strong> Will your name appear on the work? Where?</li>
+    </ol>
+
+    <h3>9.5 The Business Model Canvas for Creators</h3>
+    <p>Adapt the classic canvas for a one-person media business:</p>
+    <table>
+      <tr><th>Block</th><th>Question</th><th>Your Answer</th></tr>
+      <tr><td>Value Proposition</td><td>What problem do you solve?</td><td>I help NGOs show impact visually so donors keep funding.</td></tr>
+      <tr><td>Customer Segments</td><td>Who pays you?</td><td>NGOs, government PR units, small businesses, event planners</td></tr>
+      <tr><td>Channels</td><td>How do they find you?</td><td>Instagram portfolio, LinkedIn, referrals, WhatsApp catalog</td></tr>
+      <tr><td>Revenue Streams</td><td>How do you make money?</td><td>Video production, training, event coverage, templates</td></tr>
+      <tr><td>Key Resources</td><td>What do you need?</td><td>Phone, mic, laptop, Canva Pro, CapCut, transport</td></tr>
+      <tr><td>Key Activities</td><td>What do you do daily?</td><td>Film, edit, pitch, network, invoice, learn</td></tr>
+      <tr><td>Key Partners</td><td>Who helps you?</td><td>Other creators, fixers, translators, equipment lenders</td></tr>
+      <tr><td>Cost Structure</td><td>What do you spend?</td><td>Internet, transport, software, equipment, co-working</td></tr>
+    </table>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 9.2 — Writing Your First Contract and Invoice</h4>
+      <p>Duration: 22:00 • Templates, negotiation tactics, and tax registration basics</p>
+    </div>
+
+    <h3>9.6 Practical Exercise: Launch Your Practice (120 minutes)</h3>
+    <div class="checklist" id="m9-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm9', 0)">
+        <div class="check-box" id="m9-c0"></div>
+        <div class="check-text">Complete the Business Model Canvas for your one-person media practice</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm9', 1)">
+        <div class="check-box" id="m9-c1"></div>
+        <div class="check-text">Design a one-page media kit in Canva (use real metrics, even if small)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm9', 2)">
+        <div class="check-box" id="m9-c2"></div>
+        <div class="check-text">Write a rate card with 5 services and 3 pricing tiers each (entry / standard / premium)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm9', 3)">
+        <div class="check-box" id="m9-c3"></div>
+        <div class="check-text">Draft a simple contract template covering scope, revisions, payment, and usage rights</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm9', 4)">
+        <div class="check-box" id="m9-c4"></div>
+        <div class="check-text">Create a 12-month revenue target and break it into monthly goals</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm9', 5)">
+        <div class="check-box" id="m9-c5"></div>
+        <div class="check-text">Identify 10 potential clients in your network and draft a pitch message for 3 of them</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m9')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('m10')">Next Module →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 10 -->
+<div class="section" id="m10">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">10</div>
+      <div class="module-title-wrap">
+        <h2>Capstone: The Integrated Media Project</h2>
+        <div class="meta">⏱ 12 hours • 🎯 Deliverable: Integrated campaign with 5 assets</div>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <h4>📹 Session 10.1 — Capstone Launch and Evaluation Criteria</h4>
+      <p>Duration: 20:00 • What excellence looks like, and how to manage a 2-week production cycle</p>
+    </div>
+
+    <h3>10.1 The Capstone Brief</h3>
+    <p>This is not a test. It is a <strong>portfolio piece</strong>. You will design and execute a complete integrated media campaign for a real or realistic client. The result should be good enough to show a potential employer, client, or grant panel.</p>
+
+    <h3>10.2 Choose Your Track</h3>
+    <table>
+      <tr><th>Track</th><th>Client Type</th><th>Example Brief</th></tr>
+      <tr><td><strong>A. Government & Civic</strong></td><td>Ministry or local government</td><td>Launch a youth employment program in your district</td></tr>
+      <tr><td><strong>B. NGO & Development</strong></td><td>Non-profit or community organization</td><td>Raise awareness about clean water access in rural areas</td></tr>
+      <tr><td><strong>C. Business & Tourism</strong></td><td>Small business or tourism operator</td><td>Promote a sustainable tourism experience in your region</td></tr>
+      <tr><td><strong>D. Culture & Heritage</strong></td><td>Cultural institution or festival</td><td>Document and promote an endangered cultural practice</td></tr>
+    </table>
+
+    <h3>10.3 Required Deliverables (5 Assets)</h3>
+    <p>Your capstone must include all five. Each must be professionally finished, not draft quality.</p>
+    <ol style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+      <li><strong>Campaign Strategy Document (2–3 pages)</strong> — Brief, audience analysis, channel mix, KPIs, timeline, budget</li>
+      <li><strong>90-Second Hero Video</strong> — The centerpiece. Documentary or promotional style. Professional editing, color, and sound.</li>
+      <li><strong>Visual Identity Package</strong> — Logo treatment, color palette, 2 poster designs, 3 social media templates</li>
+      <li><strong>30-Day Content Calendar</strong> — Platform-specific, with drafted captions and scheduled dates</li>
+      <li><strong>Impact Report Template</strong> — A one-page framework for measuring and reporting results (metrics, testimonials, visual proof)</li>
+    </ol>
+
+    <h3>10.4 Production Schedule (2 Weeks)</h3>
+    <table>
+      <tr><th>Day</th><th>Activity</th></tr>
+      <tr><td>Day 1–2</td><td>Research, client interview, site visit, treatment writing</td></tr>
+      <tr><td>Day 3–5</td><td>Filming and photography (all B-roll, interviews, detail shots)</td></tr>
+      <tr><td>Day 6–8</td><td>Editing video, designing visuals, writing copy</td></tr>
+      <tr><td>Day 9–10</td><td>First review with client or peer. Revisions.</td></tr>
+      <tr><td>Day 11–12</td><td>Final polish, export, format for all platforms</td></tr>
+      <tr><td>Day 13</td><td>Presentation rehearsal</td></tr>
+      <tr><td>Day 14</td><td>Final presentation and submission</td></tr>
+    </table>
+
+    <h3>10.5 Evaluation Rubric</h3>
+    <table>
+      <tr><th>Criterion</th><th>Excellent (4)</th><th>Good (3)</th><th>Adequate (2)</th><th>Insufficient (1)</th></tr>
+      <tr><td><strong>Cultural Authenticity</strong></td><td>Rooted in local context, language, and visual tradition</td><td>Clear local references, some generic elements</td><td>Generic, could be anywhere</td><td>Culturally insensitive or appropriative</td></tr>
+      <tr><td><strong>Strategic Clarity</strong></td><td>Clear objective, audience, message, and channel logic</td><td>Most elements present, minor gaps</td><td>Unclear objective or mismatched channels</td><td>No strategy visible</td></tr>
+      <tr><td><strong>Production Quality</strong></td><td>Professional sound, image, editing, and design</td><td>Competent with minor technical flaws</td><td>Noticeable technical issues</td><td>Unwatchable or unreadable</td></tr>
+      <tr><td><strong>Integration</strong></td><td>All 5 assets feel like one campaign</td><td>Most assets connected, one weak link</td><td>Assets feel separate or repetitive</td><td>No connection between assets</td></tr>
+      <tr><td><strong>Measurability</strong></td><td>Clear KPIs and realistic measurement plan</td><td>KPIs present, measurement vague</td><td>KPIs generic or unrealistic</td><td>No measurement plan</td></tr>
+    </table>
+    <p><strong>Pass threshold:</strong> 14/20 points (70%) with no criterion below 2.</p>
+
+    <div class="video-box" style="margin-top:20px;">
+      <h4>📹 Session 10.2 — Peer Review and Portfolio Packaging</h4>
+      <p>Duration: 24:00 • How to present your capstone, receive feedback, and convert it into paid work</p>
+    </div>
+
+    <h3>10.6 Practical Exercise: Execute Your Capstone</h3>
+    <div class="checklist" id="m10-checklist">
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 0)">
+        <div class="check-box" id="m10-c0"></div>
+        <div class="check-text">Select your track and confirm a real client or realistic brief</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 1)">
+        <div class="check-box" id="m10-c1"></div>
+        <div class="check-text">Complete the Campaign Strategy Document (2–3 pages)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 2)">
+        <div class="check-box" id="m10-c2"></div>
+        <div class="check-text">Produce, edit, and export the 90-second hero video</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 3)">
+        <div class="check-box" id="m10-c3"></div>
+        <div class="check-text">Design the Visual Identity Package (logo, palette, posters, templates)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 4)">
+        <div class="check-box" id="m10-c4"></div>
+        <div class="check-text">Build the 30-Day Content Calendar with drafted captions</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 5)">
+        <div class="check-box" id="m10-c5"></div>
+        <div class="check-text">Create the Impact Report Template</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 6)">
+        <div class="check-box" id="m10-c6"></div>
+        <div class="check-text">Present all 5 assets to a peer, mentor, or client and collect written feedback</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this, 'm10', 7)">
+        <div class="check-box" id="m10-c7"></div>
+        <div class="check-text">Package everything into a portfolio folder (PDF, video links, design files)</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-outline" onclick="downloadWorksheet('m10')">📄 Download Worksheet</button>
+      <button class="btn btn-primary" onclick="showSection('assessment')">Take Final Assessment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSESSMENT -->
+<div class="section" id="assessment">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">Q</div>
+      <div class="module-title-wrap">
+        <h2>Final Assessment</h2>
+        <div class="meta">10 Questions • 80% Pass Mark • Certificate Unlocks on Pass</div>
+      </div>
+    </div>
+    <p style="margin-bottom:20px;">Answer all questions. You need 8 correct answers to unlock your certificate. You can retake as many times as needed.</p>
+
+    <div id="quiz-container">
+      <!-- Q1 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">1. What is the primary purpose of a "dramatic question" in digital storytelling?</p>
+        <div class="quiz-option" onclick="selectOption(this, 1, 'A')">A. To summarize the entire story in one sentence</div>
+        <div class="quiz-option" onclick="selectOption(this, 1, 'B')">B. To create tension that keeps the audience engaged</div>
+        <div class="quiz-option" onclick="selectOption(this, 1, 'C')">C. To provide background information about the setting</div>
+        <div class="quiz-option" onclick="selectOption(this, 1, 'D')">D. To introduce all characters at the beginning</div>
+        <div class="quiz-feedback" id="feedback-1"></div>
+      </div>
+      <!-- Q2 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">2. In mobile journalism, what is "room tone" and why is it essential?</p>
+        <div class="quiz-option" onclick="selectOption(this, 2, 'A')">A. The temperature of the filming location</div>
+        <div class="quiz-option" onclick="selectOption(this, 2, 'B')">B. 30 seconds of ambient sound with no talking, used for editing</div>
+        <div class="quiz-option" onclick="selectOption(this, 2, 'C')">C. The lighting conditions in indoor interviews</div>
+        <div class="quiz-option" onclick="selectOption(this, 2, 'D')">D. A measurement of background noise levels for legal compliance</div>
+        <div class="quiz-feedback" id="feedback-2"></div>
+      </div>
+      <!-- Q3 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">3. According to the Rule of Thirds, when is it appropriate to place a subject in the center of the frame?</p>
+        <div class="quiz-option" onclick="selectOption(this, 3, 'A')">A. When using a wide-angle lens</div>
+        <div class="quiz-option" onclick="selectOption(this, 3, 'B')">B. When photographing children or animals</div>
+        <div class="quiz-option" onclick="selectOption(this, 3, 'C')">C. For portraits of elders or leaders to convey authority</div>
+        <div class="quiz-option" onclick="selectOption(this, 3, 'D')">D. Only when the background is completely plain</div>
+        <div class="quiz-feedback" id="feedback-3"></div>
+      </div>
+      <!-- Q4 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">4. What is the recommended structure for a 90-second documentary?</p>
+        <div class="quiz-option" onclick="selectOption(this, 4, 'A')">A. Introduction, three arguments, conclusion</div>
+        <div class="quiz-option" onclick="selectOption(this, 4, 'B')">B. Hook, context, conflict, turn, resolution, kicker</div>
+        <div class="quiz-option" onclick="selectOption(this, 4, 'C')">C. Title card, interview, B-roll, credits</div>
+        <div class="quiz-option" onclick="selectOption(this, 4, 'D')">D. Problem, statistics, expert quote, call to action</div>
+        <div class="quiz-feedback" id="feedback-4"></div>
+      </div>
+      <!-- Q5 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">5. Which platform has the highest reach across all ages in both rural and urban East Africa?</p>
+        <div class="quiz-option" onclick="selectOption(this, 5, 'A')">A. TikTok</div>
+        <div class="quiz-option" onclick="selectOption(this, 5, 'B')">B. Instagram</div>
+        <div class="quiz-option" onclick="selectOption(this, 5, 'C')">C. WhatsApp</div>
+        <div class="quiz-option" onclick="selectOption(this, 5, 'D')">D. LinkedIn</div>
+        <div class="quiz-feedback" id="feedback-5"></div>
+      </div>
+      <!-- Q6 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">6. In an integrated campaign, what is the primary role of a "Discovery Platform"?</p>
+        <div class="quiz-option" onclick="selectOption(this, 6, 'A')">A. To handle customer complaints and refunds</div>
+        <div class="quiz-option" onclick="selectOption(this, 6, 'B')">B. To reach new audiences with short, emotional, shareable content</div>
+        <div class="quiz-option" onclick="selectOption(this, 6, 'C')">C. To store long-term archives of campaign materials</div>
+        <div class="quiz-option" onclick="selectOption(this, 6, 'D')">D. To process payments and track inventory</div>
+        <div class="quiz-feedback" id="feedback-6"></div>
+      </div>
+      <!-- Q7 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">7. What is the most important element of informed consent when filming vulnerable people?</p>
+        <div class="quiz-option" onclick="selectOption(this, 7, 'A')">A. Offering payment before filming</div>
+        <div class="quiz-option" onclick="selectOption(this, 7, 'B')">B. Explaining the project in language they understand and allowing withdrawal</div>
+        <div class="quiz-option" onclick="selectOption(this, 7, 'C')">C. Filming only in public spaces where consent is not required</div>
+        <div class="quiz-option" onclick="selectOption(this, 7, 'D')">D. Obtaining verbal permission from a community leader only</div>
+        <div class="quiz-feedback" id="feedback-7"></div>
+      </div>
+      <!-- Q8 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">8. Which tool is used to find the original source and date of a viral image?</p>
+        <div class="quiz-option" onclick="selectOption(this, 8, 'A')">A. Microsoft Word</div>
+        <div class="quiz-option" onclick="selectOption(this, 8, 'B')">B. Reverse image search (Google Images or TinEye)</div>
+        <div class="quiz-option" onclick="selectOption(this, 8, 'C')">C. Spotify</div>
+        <div class="quiz-option" onclick="selectOption(this, 8, 'D')">D. A physical magnifying glass</div>
+        <div class="quiz-feedback" id="feedback-8"></div>
+      </div>
+      <!-- Q9 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">9. What is the standard payment schedule for professional creative work in East Africa?</p>
+        <div class="quiz-option" onclick="selectOption(this, 9, 'A')">A. 100% payment after delivery</div>
+        <div class="quiz-option" onclick="selectOption(this, 9, 'B')">B. 50% upfront, 50% on delivery</div>
+        <div class="quiz-option" onclick="selectOption(this, 9, 'C')">C. Payment only if the client likes the work</div>
+        <div class="quiz-option" onclick="selectOption(this, 9, 'D')">D. Monthly salary regardless of project completion</div>
+        <div class="quiz-feedback" id="feedback-9"></div>
+      </div>
+      <!-- Q10 -->
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-weight:600;margin-bottom:12px;">10. How many deliverables are required for the Capstone project?</p>
+        <div class="quiz-option" onclick="selectOption(this, 10, 'A')">A. 3</div>
+        <div class="quiz-option" onclick="selectOption(this, 10, 'B')">B. 5</div>
+        <div class="quiz-option" onclick="selectOption(this, 10, 'C')">C. 7</div>
+        <div class="quiz-option" onclick="selectOption(this, 10, 'D')">D. 10</div>
+        <div class="quiz-feedback" id="feedback-10"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;">
+      <button class="btn btn-primary btn-block" onclick="submitQuiz()" id="submitQuizBtn" style="max-width:300px;margin:0 auto;">Submit Assessment</button>
+      <div id="quiz-result" style="margin-top:16px;font-size:16px;font-weight:600;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="section" id="certificate">
+  <div class="card">
+    <div class="module-header">
+      <div class="module-badge">🏆</div>
+      <div class="module-title-wrap">
+        <h2>Certificate of Completion</h2>
+        <div class="meta">Unlocked after 80% module completion + assessment pass</div>
+      </div>
+    </div>
+
+    <div id="cert-locked" class="cert-locked">
+      <div class="cert-frame">
+        <div class="cert-title">HADITHI HUB</div>
+        <div class="cert-sub">Certificate of Completion</div>
+        <div class="cert-name">[Your Name]</div>
+        <div class="cert-body">
+          Has successfully completed the <strong>Digital Storytelling & Media Production</strong> course,
+          demonstrating competency in mobile journalism, visual composition, short-form film production,
+          platform strategy, digital safety, media literacy, and professional practice.
+        </div>
+        <div class="cert-sigs">
+          <div class="sig-line">Course Director</div>
+          <div class="sig-line">Date</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cert-unlocked" style="display:none;">
+      <div class="cert-frame">
+        <div class="cert-title">HADITHI HUB</div>
+        <div class="cert-sub">Certificate of Completion</div>
+        <div class="cert-name" id="certNameDisplay">[Your Name]</div>
+        <div class="cert-body">
+          Has successfully completed the <strong>Digital Storytelling & Media Production</strong> course,
+          demonstrating competency in mobile journalism, visual composition, short-form film production,
+          platform strategy, digital safety, media literacy, and professional practice.
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:8px;">
+          Batch: HH-EAC-2026-05 &nbsp;|&nbsp; Modules Completed: <span id="certModules"></span> / 10 &nbsp;|&nbsp; Assessment: <span id="certScore"></span>%
+        </div>
+        <div class="cert-sigs">
+          <div class="sig-line">Course Director</div>
+          <div class="sig-line" id="certDate">Date</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px;">
+        <button class="btn btn-primary" onclick="printPage()">🖨 Print Certificate</button>
+      </div>
+    </div>
+
+    <div id="cert-blocked" style="margin-top:20px;text-align:center;">
+      <p style="color:var(--text-secondary);font-size:14px;">
+        Complete at least 8 modules and pass the assessment (80%) to unlock your certificate.
+      </p>
+      <div style="margin-top:12px;">
+        <span class="tag tag-red" id="certStatusMod">Modules: 0/10</span>
+        <span class="tag tag-red" id="certStatusQuiz">Assessment: Not Passed</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ===================== STATE =====================
+const modules = ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];
+const moduleCheckCounts = { m1:5, m2:6, m3:6, m4:7, m5:6, m6:6, m7:5, m8:5, m9:6, m10:8 };
+const quizAnswers = { 1:'B', 2:'B', 3:'C', 4:'B', 5:'C', 6:'B', 7:'B', 8:'B', 9:'B', 10:'B' };
+let quizSelections = {};
+let quizSubmitted = false;
+
+// ===================== INIT =====================
+function init() {
+  const savedTheme = localStorage.getItem('hh_theme');
+  if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  loadProgress();
+  updateProgress();
+  checkCertificate();
+}
+
+// ===================== NAVIGATION =====================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const nav = document.querySelector(`.nav-item[data-target="${id}"]`);
+  if (nav) nav.classList.add('active');
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  window.scrollTo(0,0);
+}
+
+// ===================== THEME =====================
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('hh_theme', 'light');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('hh_theme', 'dark');
+  }
+}
+
+// ===================== PROGRESS =====================
+function toggleCheck(el, mod, idx) {
+  const box = el.querySelector('.check-box');
+  const text = el.querySelector('.check-text');
+  const key = `${mod}_c${idx}`;
+  const checked = !box.classList.contains('checked');
+  if (checked) {
+    box.classList.add('checked');
+    box.innerHTML = '✓';
+    text.classList.add('checked');
+    localStorage.setItem(key, '1');
+  } else {
+    box.classList.remove('checked');
+    box.innerHTML = '';
+    text.classList.remove('checked');
+    localStorage.removeItem(key);
+  }
+  updateProgress();
+  checkCertificate();
+}
+function loadProgress() {
+  modules.forEach(mod => {
+    const count = moduleCheckCounts[mod];
+    for (let i = 0; i < count; i++) {
+      const key = `${mod}_c${i}`;
+      if (localStorage.getItem(key) === '1') {
+        const box = document.getElementById(`${mod}-c${i}`);
+        const text = box?.parentElement?.querySelector('.check-text');
+        if (box) { box.classList.add('checked'); box.innerHTML = '✓'; }
+        if (text) text.classList.add('checked');
+      }
+    }
+  });
+  quizSubmitted = localStorage.getItem('hh_quiz_passed') === '1';
+  if (quizSubmitted) {
+    document.getElementById('quiz-result').textContent = '✅ Assessment Passed (80% or higher)';
+    document.getElementById('quiz-result').style.color = 'var(--success)';
+    document.getElementById('submitQuizBtn').style.display = 'none';
+  }
+}
+function updateProgress() {
+  let totalChecks = 0;
+  let totalPossible = 0;
+  let completedModules = 0;
+  modules.forEach(mod => {
+    const count = moduleCheckCounts[mod];
+    totalPossible += count;
+    let modChecks = 0;
+    for (let i = 0; i < count; i++) {
+      if (localStorage.getItem(`${mod}_c${i}`) === '1') modChecks++;
+    }
+    totalChecks += modChecks;
+    if (modChecks >= count * 0.8) completedModules++;
+    // Update nav
+    const nav = document.querySelector(`.nav-item[data-target="${mod}"]`);
+    if (nav) {
+      nav.classList.remove('completed');
+      if (modChecks >= count) nav.classList.add('completed');
+    }
+  });
+  const pct = Math.round((totalChecks / totalPossible) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '% Complete';
+  document.getElementById('progressModules').textContent = completedModules + ' / 10 Modules';
+  return { pct, completedModules };
+}
+
+// ===================== WORKSHEETS =====================
+function downloadWorksheet(mod) {
+  const titles = {
+    m1: 'Module 1: Digital Storytelling & Cultural Identity',
+    m2: 'Module 2: Mobile Journalism & Field Reporting',
+    m3: 'Module 3: Audio-Visual Language & Composition',
+    m4: 'Module 4: Short-Form Film Production',
+    m5: 'Module 5: Social Media & Platform Strategy',
+    m6: 'Module 6: Integrated Content Strategy',
+    m7: 'Module 7: Digital Safety & Professional Ethics',
+    m8: 'Module 8: Media Literacy & Fact-Based Communication',
+    m9: 'Module 9: Professional Development & Entrepreneurship',
+    m10: 'Module 10: Capstone Project'
+  };
+  const prompts = {
+    m1: `HADITHI HUB — MODULE 1 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+EXERCISE 1: ORIGIN STORY (5 sentences)
+1. Where were you born, and what was the landscape like?
+   ___________________________________________________
+
+2. What did your family do for work?
+   ___________________________________________________
+
+3. What cultural practice did you think was universal?
+   ___________________________________________________
+
+4. What injustice makes you angry?
+   ___________________________________________________
+
+5. What change do you want in 10 years?
+   ___________________________________________________
+
+EXERCISE 2: CULTURAL ASSET MAP
+List 5 items in each category:
+Natural: _____________________________________________
+Built:   _____________________________________________
+Social:  _____________________________________________
+Oral:    _____________________________________________
+Material: ____________________________________________
+
+EXERCISE 3: UNRECORDED HADITHI
+Story 1: _____________________________________________
+Dramatic Question: ___________________________________
+
+Story 2: _____________________________________________
+Dramatic Question: ___________________________________
+
+Story 3: _____________________________________________
+Dramatic Question: ___________________________________`,
+    m2: `HADITHI HUB — MODULE 2 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+FIELD ASSIGNMENT: 3-PIECE NEWS PACKAGE
+Location: _______________________ Subject: ___________
+
+VIDEO SHOT LIST (5+ shots):
+1. ___________________________________________________
+2. ___________________________________________________
+3. ___________________________________________________
+4. ___________________________________________________
+5. ___________________________________________________
+
+PHOTO CAPTIONS:
+Photo 1: WHO: _____ WHAT: _____ WHERE: _____ WHEN: _____
+Photo 2: WHO: _____ WHAT: _____ WHERE: _____ WHEN: _____
+Photo 3: WHO: _____ WHAT: _____ WHERE: _____ WHEN: _____
+Photo 4: WHO: _____ WHAT: _____ WHERE: _____ WHEN: _____
+Photo 5: WHO: _____ WHAT: _____ WHERE: _____ WHEN: _____
+
+NEWS STORY (300 words):
+_______________________________________________________
+_______________________________________________________
+_______________________________________________________
+
+PLATFORM PUBLISHED: __________  LINK/DATE: ___________`,
+    m3: `HADITHI HUB — MODULE 3 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+VISUAL ESSAY SUBJECT: ________________________________
+
+SHOT LIST (10 shots):
+Code | Description | Purpose
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+_____|_____________|________
+
+ARTIST STATEMENT (150 words):
+_______________________________________________________
+_______________________________________________________
+_______________________________________________________
+
+PUBLISHED TO: __________  DATE: __________`,
+    m4: `HADITHI HUB — MODULE 4 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+DOCUMENTARY TREATMENT
+Title: _______________________________________________
+Logline (1 sentence): __________________________________
+Theme: _______________________________________________
+
+CHARACTERS:
+1. Name: _____ Age: _____ Occupation: _____ Role: _____
+2. Name: _____ Age: _____ Occupation: _____ Role: _____
+3. Name: _____ Age: _____ Occupation: _____ Role: _____
+
+LOCATIONS:
+1. ___________________________________________________
+2. ___________________________________________________
+
+SHOT LIST (12 shots for 90 seconds):
+Time | Shot | Description
+_____|______|____________
+_____|______|____________
+_____|______|____________
+
+INTERVIEW QUESTIONS (5):
+1. ___________________________________________________
+2. ___________________________________________________
+3. ___________________________________________________
+4. ___________________________________________________
+5. ___________________________________________________
+
+SYNOPSIS (100 words):
+_______________________________________________________
+_______________________________________________________`,
+    m5: `HADITHI HUB — MODULE 5 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+CONTENT PILLARS:
+Pillar 1: _____________ (%) ___ Example: _______________
+Pillar 2: _____________ (%) ___ Example: _______________
+Pillar 3: _____________ (%) ___ Example: _______________
+Pillar 4: _____________ (%) ___ Example: _______________
+
+PRIMARY PLATFORM: ____________ Justification: __________
+_______________________________________________________
+
+30-DAY CALENDAR (12 posts):
+Week 1:
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+
+Week 2:
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+
+Week 3:
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+
+Week 4:
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+Date: ___ Format: ___ Caption draft: __________________
+
+HOOKS (5):
+1. ___________________________________________________
+2. ___________________________________________________
+3. ___________________________________________________
+4. ___________________________________________________
+5. ___________________________________________________`,
+    m6: `HADITHI HUB — MODULE 6 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+CAMPAIGN BRIEF
+Client/Cause: ________________________________________
+Objective: ____________________________________________
+Audience: ____________________________________________
+Message: _____________________________________________
+
+CHANNEL MIX:
+Discovery: __________ Engagement: __________
+Conversion: _________ Authority: __________
+
+4-WEEK CONTENT MATRIX:
+Week 1 Theme: _______ Content: ______________________
+Week 2 Theme: _______ Content: ______________________
+Week 3 Theme: _______ Content: ______________________
+Week 4 Theme: _______ Content: ______________________
+
+SAMPLE ASSETS:
+Video script (1 min): __________________________________
+_______________________________________________________
+
+Carousel text: _______________________________________
+_______________________________________________________
+
+WhatsApp broadcast: __________________________________
+_______________________________________________________
+
+MEASUREMENT PLAN:
+Weekly tracking: _____________________________________
+Reporting format: ____________________________________`,
+    m7: `HADITHI HUB — MODULE 7 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+PERSONAL ETHICS POLICY
+1. My consent rule: ____________________________________
+2. My payment standard: ________________________________
+3. My representation commitment: ______________________
+4. Content I will NOT create: __________________________
+5. How I handle mistakes: _____________________________
+
+SECURITY AUDIT RESULTS:
+2FA enabled on:
+☐ WhatsApp  ☐ Instagram  ☐ TikTok  ☐ X  ☐ Email  ☐ Cloud
+
+Password manager used: ________________
+Separate public/private numbers: ☐ Yes  ☐ No
+Panic contact name: __________________ Phone: _________
+
+CONSENT FORM TEMPLATE (draft):
+_______________________________________________________
+_______________________________________________________
+_______________________________________________________`,
+    m8: `HADITHI HUB — MODULE 8 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+FACT-CHECK REPORT
+Claim: ________________________________________________
+Source: _______________________________________________
+Date encountered: _____________________________________
+
+VERIFICATION STEPS:
+1. Source check result: ________________________________
+2. Reverse image result: _______________________________
+3. Date/location check: ________________________________
+4. Cross-reference result: _____________________________
+
+EVIDENCE:
+Original source: _____________________________________
+Contradictory data: __________________________________
+Expert quote: ________________________________________
+
+VERDICT: ☐ False  ☐ Misleading  ☐ Partly True  ☐ True  ☐ Satire
+
+CORRECTION:
+_______________________________________________________
+
+INFOGRAPHIC AUDIENCE: __________  PLATFORM: __________`,
+    m9: `HADITHI HUB — MODULE 9 WORKSHEET
+================================
+Name: _________________________  Date: ___________
+
+BUSINESS MODEL CANVAS
+Value Proposition: _____________________________________
+Customer Segments: ____________________________________
+Channels: _____________________________________________
+Revenue Streams: ______________________________________
+Key Resources: ________________________________________
+Key Activities: _______________________________________
+Key Partners: _________________________________________
+Cost Structure: ________________________________________
+
+RATE CARD
+Service 1: __________ Entry: _____ Standard: _____ Premium: _____
+Service 2: __________ Entry: _____ Standard: _____ Premium: _____
+Service 3: __________ Entry: _____ Standard: _____ Premium: _____
+Service 4: __________ Entry: _____ Standard: _____ Premium: _____
+Service 5: __________ Entry: _____ Standard: _____ Premium: _____
+
+12-MONTH REVENUE TARGET: _____________
+Monthly breakdown: ___________________________________
+
+PITCH LIST (3 potential clients):
+1. Name: _________ Organization: _________ Draft message: __________
+2. Name: _________ Organization: _________ Draft message: __________
+3. Name: _________ Organization: _________ Draft message: __________`,
+    m10: `HADITHI HUB — MODULE 10 WORKSHEET
+=================================
+Name: _________________________  Date: ___________
+
+CAPSTONE TRACK: ☐ Govt/Civic  ☐ NGO/Dev  ☐ Business/Tourism  ☐ Culture/Heritage
+
+CLIENT/BRIEF: _________________________________________
+
+CAMPAIGN STRATEGY DOCUMENT (outline):
+Objective: ____________________________________________
+Audience: ____________________________________________
+Message: ____________________________________________
+Channel Mix: _________________________________________
+KPIs: ________________________________________________
+Budget: ______________________________________________
+Timeline: ____________________________________________
+Risks: _______________________________________________
+
+PRODUCTION SCHEDULE:
+Day 1–2: _____________________________________________
+Day 3–5: _____________________________________________
+Day 6–8: _____________________________________________
+Day 9–10: ____________________________________________
+Day 11–12: ___________________________________________
+Day 13: ______________________________________________
+Day 14: ______________________________________________
+
+SELF-EVALUATION (score 1-4):
+Cultural Authenticity: ____
+Strategic Clarity: ____
+Production Quality: ____
+Integration: ____
+Measurability: ____
+TOTAL: ____ / 20`
+  };
+  const blob = new Blob([prompts[mod] || 'Worksheet'], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `HadithiHub_${mod}_Worksheet.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ===================== QUIZ =====================
+function selectOption(el, qnum, ans) {
+  if (quizSubmitted) return;
+  const parent = el.parentElement;
+  parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  quizSelections[qnum] = ans;
+}
+function submitQuiz() {
+  if (quizSubmitted) return;
+  let correct = 0;
+  for (let i = 1; i <= 10; i++) {
+    const sel = quizSelections[i];
+    const correctAns = quizAnswers[i];
+    const fb = document.getElementById(`feedback-${i}`);
+    const opts = document.querySelectorAll(`.quiz-option[onclick*="${i},"]`);
+    opts.forEach(o => {
+      const ans = o.getAttribute('onclick').match(/selectOption\(this,\s*\d+,\s*'([A-D])'\)/)?.[1];
+      o.classList.remove('selected');
+      if (ans === correctAns) o.classList.add('correct');
+      else if (ans === sel && ans !== correctAns) o.classList.add('wrong');
+    });
+    if (sel === correctAns) {
+      correct++;
+      fb.textContent = '✅ Correct!';
+      fb.className = 'quiz-feedback show correct';
+    } else {
+      fb.textContent = `❌ Incorrect. Correct answer: ${correctAns}`;
+      fb.className = 'quiz-feedback show wrong';
+    }
+  }
+  const passed = correct >= 8;
+  const resultDiv = document.getElementById('quiz-result');
+  if (passed) {
+    resultDiv.textContent = `✅ Assessment Passed! Score: ${correct}/10 (${correct*10}%)`;
+    resultDiv.style.color = 'var(--success)';
+    localStorage.setItem('hh_quiz_passed', '1');
+    localStorage.setItem('hh_quiz_score', String(correct*10));
+    quizSubmitted = true;
+    document.getElementById('submitQuizBtn').style.display = 'none';
+    checkCertificate();
+  } else {
+    resultDiv.textContent = `❌ Score: ${correct}/10 (${correct*10}%). You need 8/10 to pass. Review the modules and try again.`;
+    resultDiv.style.color = 'var(--danger)';
+  }
+}
+
+// ===================== CERTIFICATE =====================
+function checkCertificate() {
+  const { completedModules } = updateProgress();
+  const quizPassed = localStorage.getItem('hh_quiz_passed') === '1';
+  const quizScore = localStorage.getItem('hh_quiz_score') || '0';
+  document.getElementById('certStatusMod').textContent = `Modules: ${completedModules}/10`;
+  document.getElementById('certStatusMod').className = completedModules >= 8 ? 'tag tag-green' : 'tag tag-red';
+  document.getElementById('certStatusQuiz').textContent = quizPassed ? `Assessment: Passed (${quizScore}%)` : 'Assessment: Not Passed';
+  document.getElementById('certStatusQuiz').className = quizPassed ? 'tag tag-green' : 'tag tag-red';
+
+  if (completedModules >= 8 && quizPassed) {
+    document.getElementById('cert-locked').style.display = 'none';
+    document.getElementById('cert-unlocked').style.display = 'block';
+    document.getElementById('cert-blocked').style.display = 'none';
+    document.getElementById('certModules').textContent = completedModules;
+    document.getElementById('certScore').textContent = quizScore;
+    document.getElementById('certDate').textContent = new Date().toLocaleDateString();
+  } else {
+    document.getElementById('cert-locked').style.display = 'block';
+    document.getElementById('cert-unlocked').style.display = 'none';
+    document.getElementById('cert-blocked').style.display = 'block';
+  }
+}
+
+function printPage() {
+  window.print();
+}
+
+// ===================== START =====================
+init();
+</script>
+</body>
+</html>
